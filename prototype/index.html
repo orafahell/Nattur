@@ -47,7 +47,7 @@
   .splash-logo-img{width:100%;max-width:260px;height:auto;display:block}
   .screen{display:none}
   .screen.active{display:flex;flex-direction:column;position:absolute;top:0;left:0;right:0;bottom:80px}
-  #screen-login.active,#screen-splash.active,#screen-profile-select.active,#screen-wip.active,#screen-sindico-home.active{bottom:0}
+  #screen-login.active,#screen-splash.active,#screen-profile-select.active,#screen-wip.active{bottom:0}
   .selector-note{font-size:0.75rem;color:var(--gray-green);line-height:1.5;margin-top:8px}
 
   .header{background:var(--sage);padding:20px 20px 28px;position:relative;flex-shrink:0}
@@ -346,6 +346,20 @@
   .faq-help .more{margin-top:12px;font-size:0.8125rem;color:var(--gray-green);line-height:1.5}
   .home-faq{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;min-height:56px;margin-bottom:20px;background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius-full);box-shadow:var(--shadow);font-family:'Inter',sans-serif;font-size:0.875rem;color:var(--gray-green);text-align:left;cursor:pointer}
   .home-faq i{color:var(--sage-deep)}
+
+  /* Documentos (reaproveita .faq-search / .faq-list / .faq-row / .faq-chip) */
+  #screen-sindico-home.active,#screen-zelador-home.active{bottom:0}
+  .docs-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
+  .docs-chips .faq-chip{flex-shrink:0}
+  .docs-chips .faq-chip[aria-pressed="true"]{background:var(--sage-deep);color:#fff}
+  .doc-ic{width:36px;height:36px;border-radius:var(--radius-sm);background:var(--sage-soft);color:var(--sage-deep);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .doc-status{display:inline-block;font-size:0.6875rem;font-weight:600;color:#8A5A00;background:#FFF1D6;padding:1px 7px;border-radius:var(--radius-sm);margin-left:6px;vertical-align:1px}
+  .doc-vis{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 14px 12px 62px;background:#fff}
+  .doc-vis span{font-size:0.75rem;color:var(--gray-green)}
+  .doc-vis button{min-height:32px;padding:4px 10px;border:1px solid var(--line-strong);border-radius:var(--radius-full);background:#fff;color:var(--gray-green);font-size:0.75rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:4px}
+  .doc-vis button[aria-pressed="true"]{border-color:var(--sage-deep);background:var(--sage-soft);color:var(--sage-deep)}
+  .doc-vis button i{font-size:0.9375rem}
+  .docs-note{font-size:0.75rem;color:var(--gray-green);line-height:1.5;margin:-8px 0 16px}
 </style>
 </head>
 <body>
@@ -403,7 +417,7 @@
     <div class="content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px">
       <i class="material-symbols-outlined" style="font-size:3rem;color:var(--sage-deep)">construction</i>
       <p id="wipText" style="font-size:0.875rem;max-width:260px;line-height:1.5"></p>
-      <p style="font-size:0.75rem;color:var(--gray-green)">Já estão prontos: Morador e Síndico.</p>
+      <p style="font-size:0.75rem;color:var(--gray-green)">Já estão prontos: Morador, Síndico e o painel do Zelador.</p>
     </div>
   </div>
 
@@ -430,6 +444,46 @@
     </div>
     <div class="fixed-btn-wrap">
       <button class="btn-danger" style="margin-bottom:0" onclick="logout()">Sair</button>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN: ZELADOR — painel inicial ============ -->
+  <div class="screen" id="screen-zelador-home">
+    <div class="header">
+      <div class="header-top">
+        <div class="identity">
+          <div class="avatar">Z</div>
+          <div><p class="greeting">Olá, Zelador</p><span class="unit-tag">ZELADOR</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="section-title"><h2>Painel do zelador</h2></div>
+      <p style="font-size:0.7812rem;color:var(--gray-green);margin-bottom:12px;line-height:1.5">O cadastro do zelador ainda está em construção. Este painel mostra o que já funciona.</p>
+      <div id="zeladorAreas"></div>
+    </div>
+    <div class="fixed-btn-wrap">
+      <button class="btn-danger" style="margin-bottom:0" onclick="logout()">Sair</button>
+    </div>
+  </div>
+
+  <!-- ============ SCREEN: DOCUMENTOS (os três perfis) ============ -->
+  <div class="screen" id="screen-docs">
+    <div class="subheader">
+      <button class="back-btn" onclick="docsBack()" aria-label="Voltar"><i class="material-symbols-outlined">arrow_back</i></button>
+      <div><h2>Documentos</h2><p class="sub" id="docsSub"></p></div>
+    </div>
+    <div class="content">
+      <div class="faq-search" role="search">
+        <label for="docsSearch" class="sr-only">Buscar documento</label>
+        <i class="material-symbols-outlined s-ic">search</i>
+        <input class="field-input" id="docsSearch" type="search" placeholder="Ex.: convenção, elevador, AGO" autocomplete="off" oninput="renderDocs()">
+      </div>
+      <div class="docs-chips" id="docsChips" role="group" aria-label="Filtrar por categoria"></div>
+      <p class="docs-note" id="docsNote"></p>
+      <button class="btn-outline" id="docsAdd" type="button" style="margin:0 0 16px" onclick="showToast('Envio de documento — próxima etapa do projeto')"><i class="material-symbols-outlined">upload_file</i> Adicionar documento</button>
+      <p class="sr-only" id="docsStatus" role="status" aria-live="polite"></p>
+      <div id="docsList"></div>
     </div>
   </div>
 
@@ -864,7 +918,8 @@
     <p class="drawer-label">Do condomínio</p>
     <div class="drawer-item" onclick="toggleDrawer();goToDuvidas()"><div class="ic"><i class="material-symbols-outlined">help</i></div><span>Dúvidas</span><i class="material-symbols-outlined">chevron_right</i></div>
     <div class="drawer-item"><div class="ic"><i class="material-symbols-outlined">payments</i></div><span>Balancete</span><i class="material-symbols-outlined">chevron_right</i></div>
-    <div class="drawer-item"><div class="ic"><i class="material-symbols-outlined">groups</i></div><span>Assembleia</span><i class="material-symbols-outlined">chevron_right</i></div>
+    <div class="drawer-item" onclick="toggleDrawer();goToDocs()"><div class="ic"><i class="material-symbols-outlined">folder</i></div><span>Documentos</span><i class="material-symbols-outlined">chevron_right</i></div>
+    <div class="drawer-item" onclick="toggleDrawer();goToDocs('atas')"><div class="ic"><i class="material-symbols-outlined">groups</i></div><span>Assembleia</span><i class="material-symbols-outlined">chevron_right</i></div>
   </div>
 
   <div class="modal-overlay" id="occupiedOverlay">
@@ -1967,7 +2022,7 @@ const CONDO_NAME = 'Nattur Nova Klabin';
 const PROFILES = {
   morador:   {label:'Morador',   icon:'home',                 desc:'Reservas, encomendas e pagamentos da sua unidade', built:true},
   sindico:   {label:'Síndico',   icon:'admin_panel_settings', desc:'Administração do condomínio e do mandato',        built:true},
-  zelador:   {label:'Zelador',   icon:'engineering',          desc:'Chamados, agenda de serviços e prestadores',      built:false},
+  zelador:   {label:'Zelador',   icon:'engineering',          desc:'Chamados, agenda de serviços e prestadores',      built:true},
   prestador: {label:'Prestador', icon:'handyman',             desc:'Tarefas, reportes e conclusão de serviços',       built:false},
 };
 let currentProfile = null;
@@ -2003,6 +2058,8 @@ function startOnboarding(profile, fromSelector){
     showScreen('screen-wip');
     return;
   }
+  // shortcut: zelador entra direto no painel enquanto o onboarding dele não existe
+  if(profile === 'zelador'){ goToZeladorHome(); return; }
   loginStep = 1;
   loginData = {};
   renderLoginStep();
@@ -2235,6 +2292,7 @@ function finalizeLogin(){
 
 /* ---------- SÍNDICO: finalização e painel inicial ---------- */
 const SINDICO_AREAS = [
+  {icon:'folder', label:'Documentos', desc:'Acervo do condomínio e quem vê cada arquivo', go:'goToDocs()'},
   {icon:'event', label:'Espaços e reservas', desc:'Valores fixos e agenda de uso'},
   {icon:'groups', label:'Conselho e mandato', desc:'Atribuir cargos e acompanhar prazos'},
   {icon:'campaign', label:'Notícias e comunicados', desc:'Publicar com opção de notificar'},
@@ -2273,14 +2331,124 @@ function goToSindicoHome(){
   document.getElementById('sindicoTag').textContent = currentUser.tipoSindico === 'profissional' ? 'SÍNDICO PROFISSIONAL' : 'SÍNDICO MORADOR';
   document.getElementById('sindicoMandato').textContent = `${formatBR(currentUser.mandatoInicio)} a ${formatBR(currentUser.mandatoFim)}`;
   document.getElementById('sindicoCondo').textContent = CONDO_NAME;
-  document.getElementById('sindicoAreas').innerHTML = SINDICO_AREAS.map(a => `
-    <div class="space-item" onclick="showToast('Em construção — próxima etapa do projeto')">
-      <div class="ic"><i class="material-symbols-outlined">${a.icon}</i></div>
-      <div class="info"><h3>${a.label}</h3><span>${a.desc}</span></div>
-      <span class="tag-own">Em breve</span>
-    </div>`).join('');
+  document.getElementById('sindicoAreas').innerHTML = areaRows(SINDICO_AREAS);
   showScreen('screen-sindico-home');
 }
+
+function areaRows(areas){
+  return areas.map(a => `
+    <div class="space-item" onclick="${a.go || "showToast('Em construção — próxima etapa do projeto')"}">
+      <div class="ic"><i class="material-symbols-outlined">${a.icon}</i></div>
+      <div class="info"><h3>${a.label}</h3><span>${a.desc}</span></div>
+      ${a.go ? '<i class="material-symbols-outlined chevron">chevron_right</i>' : '<span class="tag-own">Em breve</span>'}
+    </div>`).join('');
+}
+
+/* ---------- ZELADOR: painel inicial ---------- */
+const ZELADOR_AREAS = [
+  {icon:'folder', label:'Documentos', desc:'Regimento, plantas, contratos e rotinas', go:'goToDocs()'},
+  {icon:'build', label:'Chamados', desc:'Ocorrências abertas pelos moradores'},
+  {icon:'calendar_month', label:'Agenda de serviços', desc:'Visitas de prestadores e manutenções'},
+  {icon:'handyman', label:'Prestadores', desc:'Aprovar acessos quando o síndico delegar'},
+];
+function goToZeladorHome(){
+  currentProfile = 'zelador';
+  document.getElementById('globalNav').style.display = 'none';
+  document.getElementById('zeladorAreas').innerHTML = areaRows(ZELADOR_AREAS);
+  showScreen('screen-zelador-home');
+}
+
+/* ---------- DOCUMENTOS: mesmo acervo, recorte por perfil ----------
+   Fonte: lista "DOCUMENTOS NATTUR" e cartões de propostas do Trello do condomínio.
+   Sem nomes de pessoas nem de fornecedores. vis = quem além do síndico enxerga. */
+const DOC_CATS = [
+  {key:'regras',    label:'Convenção e regimento', icon:'gavel'},
+  {key:'atas',      label:'Atas de assembleia',    icon:'groups'},
+  {key:'contratos', label:'Contratos',             icon:'handshake'},
+  {key:'plantas',   label:'Plantas e memorial',    icon:'architecture'},
+  {key:'rotinas',   label:'Manuais e rotinas',     icon:'checklist'},
+  {key:'propostas', label:'Propostas e orçamentos', icon:'request_quote'},
+];
+const DOCS = [
+  {id:'d1',  cat:'regras',    t:'Convenção do condomínio',             meta:'Registrada em cartório', vis:{morador:true,  zelador:true}},
+  {id:'d2',  cat:'regras',    t:'Regimento interno',                   meta:'Versão vigente',          vis:{morador:true,  zelador:true}},
+  {id:'d3',  cat:'regras',    t:'Cartão CNPJ do condomínio',           meta:'PDF',                     vis:{morador:true,  zelador:true}},
+  {id:'d4',  cat:'atas',      t:'Ata da AGO de 16/04/2026',            meta:'Aguardando assinatura',   vis:{morador:false, zelador:false}, status:'Minuta'},
+  {id:'d5',  cat:'atas',      t:'Retificação da AGE de 10/02/2026',    meta:'Ata registrada',          vis:{morador:true,  zelador:false}},
+  {id:'d6',  cat:'atas',      t:'Ata da AGO de 10/04/2025',            meta:'Ata registrada',          vis:{morador:true,  zelador:false}},
+  {id:'d7',  cat:'atas',      t:'Ata da AGE de 21/11/2024',            meta:'Ata registrada',          vis:{morador:true,  zelador:false}},
+  {id:'d8',  cat:'atas',      t:'Ata da AGE de 05/07/2024',            meta:'Ata registrada',          vis:{morador:true,  zelador:false}},
+  {id:'d9',  cat:'contratos', t:'Manutenção dos elevadores',           meta:'Contrato vigente',        vis:{morador:true,  zelador:true}},
+  {id:'d10', cat:'contratos', t:'Portaria e limpeza (terceirizada)',   meta:'Contrato + aditivo',      vis:{morador:true,  zelador:true}},
+  {id:'d11', cat:'contratos', t:'Jardinagem e paisagismo',             meta:'Contrato de jan/2026',    vis:{morador:true,  zelador:true}},
+  {id:'d12', cat:'contratos', t:'Manutenção da quadra de beach tennis', meta:'Contrato assinado',      vis:{morador:true,  zelador:true}},
+  {id:'d13', cat:'contratos', t:'Modelo de contrato de síndico profissional', meta:'Modelo (.docx)',   vis:{morador:false, zelador:false}},
+  {id:'d14', cat:'plantas',   t:'Planta do condomínio',                meta:'PDF',                     vis:{morador:true,  zelador:true}},
+  {id:'d15', cat:'plantas',   t:'Memorial descritivo',                 meta:'Da construtora',          vis:{morador:true,  zelador:true}},
+  {id:'d16', cat:'rotinas',   t:'Manual de procedimentos dos funcionários', meta:'Em elaboração',      vis:{morador:false, zelador:true}, status:'Rascunho'},
+  {id:'d17', cat:'rotinas',   t:'Lista de manutenção preventiva',      meta:'Em elaboração',           vis:{morador:false, zelador:true}, status:'Rascunho'},
+  {id:'d18', cat:'propostas', t:'Portões de veículos e pedestres',     meta:'5 orçamentos',            vis:{morador:false, zelador:false}},
+  {id:'d19', cat:'propostas', t:'Iluminação externa',                  meta:'3 orçamentos + parecer do Conselho Fiscal', vis:{morador:false, zelador:false}},
+  {id:'d20', cat:'propostas', t:'Lixeiras',                            meta:'3 orçamentos',            vis:{morador:false, zelador:false}},
+  {id:'d21', cat:'propostas', t:'Individualização do gás',             meta:'Estudo + orçamento',      vis:{morador:false, zelador:false}},
+];
+const DOCS_COPY = {
+  morador: {sub:'Documentos oficiais do condomínio', note:''},
+  zelador: {sub:'Consulta para a operação do prédio', note:''},
+  sindico: {sub:'Acervo completo do condomínio', note:'Você vê todos os documentos. Toque em Moradores ou Zelador para liberar ou ocultar cada um.'},
+};
+let docsCat = null;
+function docsRole(){ return currentProfile === 'sindico' || currentProfile === 'zelador' ? currentProfile : 'morador'; }
+function docsVisible(){ const r = docsRole(); return r === 'sindico' ? DOCS : DOCS.filter(d => d.vis[r]); }
+function goToDocs(cat){
+  const r = docsRole();
+  docsCat = cat || null;
+  document.getElementById('docsSearch').value = '';
+  document.getElementById('docsSub').textContent = DOCS_COPY[r].sub;
+  document.getElementById('docsNote').textContent = DOCS_COPY[r].note;
+  document.getElementById('docsNote').style.display = DOCS_COPY[r].note ? '' : 'none';
+  document.getElementById('docsAdd').style.display = r === 'sindico' ? '' : 'none';
+  if(r === 'morador') document.getElementById('globalNav').style.display = 'flex';
+  renderDocs();
+  showScreen('screen-docs');
+  document.querySelector('.phone').classList.toggle('no-nav', r !== 'morador');
+}
+function docsBack(){
+  const r = docsRole();
+  if(r === 'sindico') goToSindicoHome(); else if(r === 'zelador') goToZeladorHome(); else goHome();
+}
+function setDocsCat(cat){ docsCat = docsCat === cat ? null : cat; renderDocs(); }
+function renderDocs(){
+  const r = docsRole(), all = docsVisible();
+  const cats = DOC_CATS.filter(c => all.some(d => d.cat === c.key));
+  if(docsCat && !cats.some(c => c.key === docsCat)) docsCat = null;
+  document.getElementById('docsChips').innerHTML =
+    `<button class="faq-chip" type="button" aria-pressed="${!docsCat}" onclick="docsCat=null;renderDocs()">Todos</button>` +
+    cats.map(c => `<button class="faq-chip" type="button" aria-pressed="${docsCat === c.key}" onclick="setDocsCat('${c.key}')">${c.label}</button>`).join('');
+  const q = faqNorm(document.getElementById('docsSearch').value.trim());
+  const list = all.filter(d => (!docsCat || d.cat === docsCat) && (!q || faqNorm(d.t + ' ' + d.meta).includes(q)));
+  const st = document.getElementById('docsStatus');
+  if(!list.length){
+    document.getElementById('docsList').innerHTML = `<div class="faq-empty"><i class="material-symbols-outlined">folder_off</i><h3>Nenhum documento encontrado</h3><p>Tente outra palavra ou peça o documento à administração.</p><button class="btn-outline" type="button" style="margin:0" onclick="askAdmin()">Pedir à administração</button></div>`;
+    st.textContent = 'Nenhum documento encontrado.';
+    return;
+  }
+  document.getElementById('docsList').innerHTML = cats.filter(c => list.some(d => d.cat === c.key)).map(c => `
+    <div class="section-title"><h2>${c.label}</h2></div>
+    <ul class="faq-list">${list.filter(d => d.cat === c.key).map(d => docRow(d, c, r)).join('')}</ul>`).join('');
+  st.textContent = list.length + (list.length === 1 ? ' documento.' : ' documentos.');
+}
+function docRow(d, c, r){
+  const vis = r !== 'sindico' ? '' : `<div class="doc-vis"><span>Visível para:</span>${['morador','zelador'].map(k => `<button type="button" aria-pressed="${d.vis[k]}" aria-label="${d.vis[k] ? 'Ocultar de' : 'Liberar para'} ${k === 'morador' ? 'moradores' : 'zelador'}: ${d.t}" onclick="toggleDocVis('${d.id}','${k}')"><i class="material-symbols-outlined">${d.vis[k] ? 'visibility' : 'visibility_off'}</i>${k === 'morador' ? 'Moradores' : 'Zelador'}</button>`).join('')}</div>`;
+  return `<li><button class="faq-row" type="button" onclick="openDoc('${d.id}')"><span class="doc-ic"><i class="material-symbols-outlined">${c.icon}</i></span><span class="t"><b>${d.t}${d.status ? `<span class="doc-status">${d.status}</span>` : ''}</b><small>${d.meta}</small></span><i class="material-symbols-outlined chev">download</i></button>${vis}</li>`;
+}
+function toggleDocVis(id, k){
+  const d = DOCS.find(x => x.id === id);
+  d.vis[k] = !d.vis[k];
+  showToast(`${d.t}: ${d.vis[k] ? 'liberado para' : 'oculto de'} ${k === 'morador' ? 'moradores' : 'zelador'}`);
+  renderDocs();
+}
+function openDoc(id){ const d = DOCS.find(x => x.id === id); showToast(`Abrindo ${d.t}`); }
 
 /* ---------- PERFIL (morador) ---------- */
 function goToProfile(){
@@ -2504,7 +2672,7 @@ function backToFaq(){
     'screen-home':'navInicio','screen-reservas':'navReservas','screen-date':'navReservas','screen-calendar':'navReservas','screen-form':'navReservas','screen-date-summary':'navReservas',
     'screen-encomendas':'navEncomendas','screen-package-detail':'navEncomendas',
     'screen-pagamentos':'navPagamentos','screen-historico':'navPagamentos','screen-fatura-detalhe':'navPagamentos',
-    'screen-duvidas':'navMais','screen-duvida':'navMais','screen-cadastros':'navMais','screen-cadastro-lista':'navMais','screen-cadastro-form':'navMais','screen-prestador-wizard':'navMais','screen-bulk-wizard':'navMais','screen-bulk-link':'navMais'
+    'screen-duvidas':'navMais','screen-duvida':'navMais','screen-docs':'navMais','screen-cadastros':'navMais','screen-cadastro-lista':'navMais','screen-cadastro-form':'navMais','screen-prestador-wizard':'navMais','screen-bulk-wizard':'navMais','screen-bulk-link':'navMais'
   };
   const NAV_IDS = ['navEncomendas','navReservas','navInicio','navPagamentos','navMais'];
 
