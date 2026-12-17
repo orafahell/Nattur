@@ -348,7 +348,7 @@
   .home-faq i{color:var(--sage-deep)}
 
   /* Documentos (reaproveita .faq-search / .faq-list / .faq-row / .faq-chip) */
-  #screen-sindico-home.active,#screen-zelador-home.active{bottom:0}
+  #screen-zelador-home.active{bottom:0}
   .docs-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;scrollbar-width:none}
   .docs-chips .faq-chip{flex-shrink:0}
   .docs-chips .faq-chip[aria-pressed="true"]{background:var(--sage-deep);color:#fff}
@@ -360,6 +360,40 @@
   .doc-vis button[aria-pressed="true"]{border-color:var(--sage-deep);background:var(--sage-soft);color:var(--sage-deep)}
   .doc-vis button i{font-size:0.9375rem}
   .docs-note{font-size:0.75rem;color:var(--gray-green);line-height:1.5;margin:-8px 0 16px}
+
+  /* ============ SÍNDICO ============ */
+  #sindicoNav .nav-item{background:none;border:none;font-family:'Inter',sans-serif;padding:0;min-height:56px}
+  #sindicoNav .nav-item span:last-child{font-size:0.6875rem}
+  .phone.no-nav #sindicoNav{display:none !important}
+  #screen-sin-status.active{bottom:0}
+  .sin-badge{font-size:0.75rem;font-weight:700;min-width:24px;height:24px;padding:0 7px;border-radius:var(--radius-full);background:var(--brick);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .sin-pill{font-size:0.6875rem;font-weight:600;padding:2px 8px;border-radius:var(--radius-sm);display:inline-block;white-space:nowrap}
+  .sin-pill.ok{background:var(--sage-soft);color:var(--sage-deep)}
+  .sin-pill.warn{background:var(--clay-soft);color:var(--clay-text)}
+  .sin-pill.bad{background:var(--brick-soft);color:var(--brick)}
+  .sin-pill.mut{background:var(--border-soft);color:var(--gray-green)}
+  .sin-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #EEEEE8;font-size:0.8125rem}
+  .sin-row span:first-child{color:var(--gray-green)}
+  .sin-row span:last-child{font-weight:600;text-align:right}
+  .sin-p{font-size:0.8125rem;line-height:1.55;margin-bottom:14px}
+  .sin-note{font-size:0.75rem;color:var(--gray-green);line-height:1.5;margin:-6px 0 16px}
+  .sin-err{font-size:0.75rem;color:var(--brick);min-height:16px;margin:-12px 0 12px}
+  .sin-bar{height:8px;border-radius:var(--radius-full);background:var(--sage-soft);overflow:hidden;margin:6px 0 14px}
+  .sin-bar i{display:block;height:100%;background:var(--sage-deep)}
+  .sin-tl{list-style:none;margin:0 0 20px;padding:0 0 0 18px;border-left:2px solid var(--sage-soft)}
+  .sin-tl li{font-size:0.8125rem;line-height:1.4;padding:0 0 12px;position:relative}
+  .sin-tl li::before{content:'';position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--sage-deep)}
+  .sin-tl small{display:block;color:var(--gray-green);font-size:0.75rem}
+  .sin-actions{display:flex;flex-direction:column;gap:8px}
+  .sin-actions .btn-outline,.sin-actions .btn-danger,.sin-actions .btn-primary{margin:0}
+  textarea.field-input{min-height:96px;resize:vertical;line-height:1.5}
+  .sin-quote{background:var(--white-natural);border-left:3px solid var(--clay);padding:10px 12px;border-radius:var(--radius-sm);font-size:0.8125rem;line-height:1.5;margin-bottom:16px}
+  .sin-status-ic{font-size:3rem;color:var(--sage-deep);margin:0 auto}
+  .sin-status-ic.bad{color:var(--brick)}
+  #sinDetActions:empty{display:none}
+  #sinTabBody .faq-chip{min-height:44px}
+  .wizard-option .info .sin-pill{display:inline-block;margin:0 0 0 6px;vertical-align:2px}
+
 </style>
 </head>
 <body>
@@ -421,30 +455,40 @@
     </div>
   </div>
 
-  <!-- ============ SCREEN: SÍNDICO — painel inicial ============ -->
+  <!-- ============ SCREEN: SÍNDICO — painel inicial (pendências) ============ -->
   <div class="screen" id="screen-sindico-home">
     <div class="header">
       <div class="header-top">
         <div class="identity">
           <div class="avatar" id="sindicoAvatar">S</div>
-          <div><p class="greeting" id="sindicoGreeting">Olá, Síndico</p><span class="unit-tag" id="sindicoTag">SÍNDICO</span></div>
+          <div><p class="greeting" id="sindicoGreeting">Olá, Síndico</p><span class="unit-tag" id="sindicoTag">SÍNDICO PROFISSIONAL</span></div>
         </div>
       </div>
     </div>
-    <div class="content">
-      <div class="card">
-        <div class="invoice-row">
-          <div><p class="label">Mandato atual</p><p class="value" id="sindicoMandato" style="font-size:1rem">—</p></div>
-        </div>
-        <div class="invoice-breakdown"><span>Condomínio <b id="sindicoCondo">—</b></span></div>
-      </div>
-      <div class="section-title"><h2>Painel do síndico</h2></div>
-      <p style="font-size:0.7812rem;color:var(--gray-green);margin-bottom:12px;line-height:1.5">Estas áreas entram nas próximas etapas do projeto.</p>
-      <div id="sindicoAreas"></div>
+    <div class="content" id="sindicoHomeBody"></div>
+  </div>
+
+  <!-- ============ SCREEN: SÍNDICO — abas (Comunicados, Serviços, Ocorrências, Mais) ============ -->
+  <div class="screen" id="screen-sin-tab">
+    <div class="subheader">
+      <div><h2 id="sinTabTitle">Síndico</h2><p class="sub" id="sinTabSub"></p></div>
     </div>
-    <div class="fixed-btn-wrap">
-      <button class="btn-danger" style="margin-bottom:0" onclick="logout()">Sair</button>
+    <div class="content" id="sinTabBody"></div>
+  </div>
+
+  <!-- ============ SCREEN: SÍNDICO — detalhe e formulários ============ -->
+  <div class="screen" id="screen-sin-detail">
+    <div class="subheader">
+      <button class="back-btn" type="button" onclick="sinBack()" aria-label="Voltar"><i class="material-symbols-outlined">arrow_back</i></button>
+      <div><h2 id="sinDetTitle">Detalhe</h2><p class="sub" id="sinDetSub"></p></div>
     </div>
+    <div class="content" id="sinDetBody"></div>
+    <div class="fixed-btn-wrap" id="sinDetActions"></div>
+  </div>
+
+  <!-- ============ SCREEN: SÍNDICO — status de acesso (aprovação e mandato) ============ -->
+  <div class="screen" id="screen-sin-status">
+    <div class="content" id="sinStatusBody" style="display:flex;flex-direction:column;justify-content:center;text-align:center;gap:12px"></div>
   </div>
 
   <!-- ============ SCREEN: ZELADOR — painel inicial ============ -->
@@ -907,6 +951,14 @@
     <div class="nav-item active" id="navInicio" onclick="goHome()"><span class="nav-indicator"><i class="material-symbols-outlined">home</i></span><span>Início</span></div>
     <div class="nav-item" id="navPagamentos" onclick="goToPagamentos()"><span class="nav-indicator"><i class="material-symbols-outlined">credit_card</i></span><span>Pagamentos</span></div>
     <div class="nav-item" id="navMais" onclick="toggleDrawer()"><span class="nav-indicator"><i class="material-symbols-outlined">menu</i></span><span>Mais</span></div>
+  </nav>
+
+  <nav class="bottom-nav" id="sindicoNav" style="display:none" aria-label="Navegação do síndico">
+    <button class="nav-item" type="button" id="sNavInicio" onclick="sinGo('inicio')"><span class="nav-indicator"><i class="material-symbols-outlined">home</i></span><span>Início</span></button>
+    <button class="nav-item" type="button" id="sNavComunicados" onclick="sinGo('comunicados')"><span class="nav-indicator"><i class="material-symbols-outlined">campaign</i></span><span>Comunicados</span></button>
+    <button class="nav-item" type="button" id="sNavServicos" onclick="sinGo('servicos')"><span class="nav-indicator"><i class="material-symbols-outlined">build</i></span><span>Serviços</span></button>
+    <button class="nav-item" type="button" id="sNavOcorrencias" onclick="sinGo('ocorrencias')"><span class="nav-indicator"><i class="material-symbols-outlined">report</i></span><span>Ocorrências</span></button>
+    <button class="nav-item" type="button" id="sNavMais" onclick="sinGo('mais')"><span class="nav-indicator"><i class="material-symbols-outlined">menu</i></span><span>Mais</span></button>
   </nav>
 
   <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
@@ -2030,13 +2082,16 @@ let profileFromSelector = false;
 
 function startProfileFlow(){
   const param = new URLSearchParams(window.location.search).get('perfil');
-  if(param && PROFILES[param]) startOnboarding(param, false);
+  const demo = new URLSearchParams(window.location.search).get('demo');
+  if(param === 'sindico' && demo) sinDemoLogin(demo);
+  else if(param && PROFILES[param]) startOnboarding(param, false);
   else goToProfileSelector();
 }
 
 function goToProfileSelector(){
   currentProfile = null;
   document.getElementById('globalNav').style.display = 'none';
+  document.getElementById('sindicoNav').style.display = 'none';
   document.getElementById('profileSelectList').innerHTML = Object.keys(PROFILES).map(key => {
     const p = PROFILES[key];
     return `
@@ -2083,12 +2138,11 @@ const SINDICO_STEPS = [
   {key:'email', title:'E-mail', placeholder:'seuemail@exemplo.com', type:'email', mask:null},
   {key:'telefone', title:'Telefone', placeholder:'(11) 99999-9999', type:'tel', mask:'maskPhone'},
   {key:'cpf', title:'CPF', placeholder:'000.000.000-00', type:'text', mask:'maskCPF'},
-  {key:'tipoSindico', title:'Tipo de síndico', type:'choice', options:[
-    {value:'morador', label:'Síndico morador', desc:'Moro no condomínio e exerço o mandato', icon:'home'},
-    {value:'profissional', label:'Síndico profissional', desc:'Administro condomínios como atividade profissional', icon:'badge'},
+  {key:'atuacao', title:'Como você atua', type:'choice', options:[
+    {value:'pf', label:'Pessoa física', desc:'Síndico profissional autônomo', icon:'badge'},
+    {value:'pj', label:'Empresa', desc:'Administro pelo CNPJ de uma empresa', icon:'business'},
   ]},
-  {key:'torre', title:'Torre', type:'select', onlyIf: d => d.tipoSindico !== 'profissional'},
-  {key:'unidade', title:'Unidade', type:'unit', onlyIf: d => d.tipoSindico !== 'profissional'},
+  {key:'empresa', title:'Razão social', placeholder:'Ex: Gestão Predial Ltda.', type:'text', mask:null, onlyIf: d => d.atuacao === 'pj'},
   {key:'mandato', title:'Mandato', type:'mandate'},
 ];
 
@@ -2290,49 +2344,26 @@ function finalizeLogin(){
   goHome();
 }
 
-/* ---------- SÍNDICO: finalização e painel inicial ---------- */
-const SINDICO_AREAS = [
-  {icon:'folder', label:'Documentos', desc:'Acervo do condomínio e quem vê cada arquivo', go:'goToDocs()'},
-  {icon:'event', label:'Espaços e reservas', desc:'Valores fixos e agenda de uso'},
-  {icon:'groups', label:'Conselho e mandato', desc:'Atribuir cargos e acompanhar prazos'},
-  {icon:'campaign', label:'Notícias e comunicados', desc:'Publicar com opção de notificar'},
-  {icon:'help', label:'Dúvidas frequentes', desc:'Manter o Top 10 dos moradores'},
-  {icon:'chat_bubble', label:'Mensagens dos moradores', desc:'Caixa de entrada do "Fale com o síndico"'},
-  {icon:'inventory_2', label:'Encomendas reportadas', desc:'Casos de encomenda não encontrada'},
-];
-
+/* ---------- SÍNDICO: finalização do onboarding ---------- */
 function finalizeSindico(){
   collectLoginStep();
   const firstName = loginData.nome.split(' ')[0];
-  const isMorador = loginData.tipoSindico !== 'profissional';
-  const unidadeCompleta = isMorador ? `${loginData.numeroUnidade}${loginData.lado}` : null;
   currentUser = {
     perfil: 'sindico',
     nome: firstName,
     nomeCompleto: loginData.nome,
     inicial: firstName.charAt(0).toUpperCase(),
-    tipoSindico: loginData.tipoSindico,
-    torre: isMorador ? loginData.torre : null,
-    unidadeAmigavel: isMorador ? `${loginData.torre}, Unidade ${unidadeCompleta}` : null,
+    atuacao: loginData.atuacao,
+    empresa: loginData.atuacao === 'pj' ? loginData.empresa : null,
     mandatoInicio: loginData.mandatoInicio,
     mandatoFim: loginData.mandatoFim,
     email: loginData.email,
     telefone: loginData.telefone,
     cpf: loginData.cpf,
   };
-  showToast(`Bem-vindo(a), ${firstName}!`);
+  SIN = sinSeed();
+  SIN.aprovado = false; // o Admin confere a ata antes de liberar o painel
   goToSindicoHome();
-}
-
-function goToSindicoHome(){
-  document.getElementById('globalNav').style.display = 'none';
-  document.getElementById('sindicoAvatar').textContent = currentUser.inicial;
-  document.getElementById('sindicoGreeting').textContent = `Olá, ${currentUser.nome}`;
-  document.getElementById('sindicoTag').textContent = currentUser.tipoSindico === 'profissional' ? 'SÍNDICO PROFISSIONAL' : 'SÍNDICO MORADOR';
-  document.getElementById('sindicoMandato').textContent = `${formatBR(currentUser.mandatoInicio)} a ${formatBR(currentUser.mandatoFim)}`;
-  document.getElementById('sindicoCondo').textContent = CONDO_NAME;
-  document.getElementById('sindicoAreas').innerHTML = areaRows(SINDICO_AREAS);
-  showScreen('screen-sindico-home');
 }
 
 function areaRows(areas){
@@ -2409,13 +2440,14 @@ function goToDocs(cat){
   document.getElementById('docsNote').style.display = DOCS_COPY[r].note ? '' : 'none';
   document.getElementById('docsAdd').style.display = r === 'sindico' ? '' : 'none';
   if(r === 'morador') document.getElementById('globalNav').style.display = 'flex';
+  if(r === 'sindico'){ sinTab = 'mais'; sinShowNav(true); sinMarkNav(); }
   renderDocs();
   showScreen('screen-docs');
-  document.querySelector('.phone').classList.toggle('no-nav', r !== 'morador');
+  document.querySelector('.phone').classList.toggle('no-nav', r === 'zelador');
 }
 function docsBack(){
   const r = docsRole();
-  if(r === 'sindico') goToSindicoHome(); else if(r === 'zelador') goToZeladorHome(); else goHome();
+  if(r === 'sindico') sinGo('mais'); else if(r === 'zelador') goToZeladorHome(); else goHome();
 }
 function setDocsCat(cat){ docsCat = docsCat === cat ? null : cat; renderDocs(); }
 function renderDocs(){
@@ -2450,6 +2482,727 @@ function toggleDocVis(id, k){
 }
 function openDoc(id){ const d = DOCS.find(x => x.id === id); showToast(`Abrindo ${d.t}`); }
 
+/* ================= SÍNDICO: jornada MVP =================
+   Base: fluxograma do Síndico v2 e roteiros operacionais. Síndico é sempre profissional;
+   o morador eleito entra como Subsíndico. Barra: Início, Comunicados, Serviços, Ocorrências, Mais.
+   Dados de exemplo sem nomes de pessoas nem de fornecedores reais. */
+const sinEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sinMoney = v => 'R$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+function sinToday(){ const d = new Date(); d.setHours(0,0,0,0); return d; }
+function sinISO(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function sinAddDays(n){ const d = sinToday(); d.setDate(d.getDate() + n); return sinISO(d); }
+function sinDaysTo(iso){ return Math.round((new Date(iso + 'T00:00:00') - sinToday()) / 864e5); }
+
+function sinSeed(){
+  return {
+    aprovado: true,
+    alcada: 1500, prazoDefesa: 15, contribuicao: 850, antecedenciaAGE: 8,
+    deleg: {zeladorPublica:false, zeladorPrestador:false, subComunicado:false},
+    subsindico: {nome:'Subsíndico(a) eleito(a)', unidade:'Torre Aquário · 54B', status:'Ativo'},
+    coms: [
+      {id:'c1', tipo:'manutencao', titulo:'Interdição da piscina para limpeza', texto:'A piscina fica fechada na quinta-feira, das 8h às 17h, para limpeza e tratamento da água.', publico:'Todos', status:'enviado', data:sinAddDays(-3), leitura:{'Torre Aquário':[58,80], 'Torre Praça':[41,80]}},
+      {id:'c2', tipo:'informativo', titulo:'Coleta seletiva passa a ser às terças', texto:'A partir da próxima semana, a coleta de recicláveis acontece às terças-feiras.', publico:'Todos', status:'enviado', data:sinAddDays(-10), leitura:{'Torre Aquário':[71,80], 'Torre Praça':[66,80]}},
+      {id:'c3', tipo:'manutencao', titulo:'Dedetização das garagens', texto:'Dedetização nas garagens G1 e G2 no sábado, das 9h às 12h. Retire objetos do chão da vaga.', publico:'Todos', status:'rascunho', autor:'Zelador'},
+      {id:'c4', tipo:'informativo', titulo:'Horário da portaria no fim de ano', texto:'Nos dias 24 e 31, a portaria funciona normalmente; a administração fecha ao meio-dia.', publico:'Todos', status:'rascunho', autor:'Subsíndico'},
+    ],
+    os: [
+      {id:'os1', titulo:'Troca da bomba de recalque', local:'Casa de bombas', para:'Prestador', prioridade:'Alta', status:'orcamento',
+       cotacoes:[['Fornecedor A', 3200], ['Fornecedor B', 2890], ['Fornecedor C', 3450]],
+       hist:[['Solicitada pelo síndico', -6], ['Zelador fez a triagem e pediu 3 orçamentos', -5], ['Orçamentos acima da alçada: aguardando o síndico', -1]]},
+      {id:'os2', titulo:'Lâmpadas queimadas no hall', local:'Hall da Torre Praça', para:'Zelador', prioridade:'Média', status:'andamento', custo:180,
+       hist:[['Aberta pela portaria', -2], ['Zelador aceitou', -2], ['Em andamento', -1]]},
+      {id:'os3', titulo:'Infiltração no teto da garagem', local:'Garagem G2, vaga 87', para:'Zelador', prioridade:'Alta', status:'aberta',
+       hist:[['Aberta pelo síndico a partir de um chamado', 0]]},
+      {id:'os4', titulo:'Revisão do portão de pedestres', local:'Portaria', para:'Prestador', prioridade:'Média', status:'validada', custo:420,
+       hist:[['Solicitada', -20], ['Executada com fotos antes e depois', -15], ['Validada pelo zelador', -14]]},
+    ],
+    ocs: [
+      {id:'oc1', titulo:'Barulho após as 22h', unidade:'Torre Aquário · 82B', origem:'Portaria', artigo:'Regimento interno, silêncio das 22h às 8h', status:'registrada', reinc:1, data:sinAddDays(-1),
+       evid:'Registro da portaria às 23h40, com reclamação de duas unidades vizinhas.'},
+      {id:'oc2', titulo:'Vaga de visitante ocupada por morador', unidade:'Torre Praça · 141A', origem:'Zelador', artigo:'Regimento interno, uso das vagas de visitante', status:'defesa', reinc:2, data:sinAddDays(-18),
+       evid:'Fotos do zelador em três dias diferentes.', prazo:sinAddDays(-3), defesa:'O carro ficou na vaga porque a minha estava interditada pela obra da garagem.'},
+      {id:'oc3', titulo:'Pet sem coleira na área comum', unidade:'Torre Praça · 33A', origem:'Morador', artigo:'Regimento interno, pets', status:'prenotificada', reinc:0, data:sinAddDays(-8),
+       evid:'Relato de morador pelo app, sem foto.'},
+    ],
+    docsVenc: [{t:'AVCB (Corpo de Bombeiros)', dias:24}, {t:'Seguro predial obrigatório', dias:9}],
+    cadastros: [{id:'p1', nome:'Empresa de jardinagem', servico:'Jardinagem e paisagismo', docs:'CNPJ, contrato social e seguro', convite:'Por lista'}],
+    indicacoes: [],
+  };
+}
+let SIN = sinSeed();
+let sinTab = 'inicio';
+let sinBackFn = null;
+let sinDraft = null;
+
+const SIN_COM_TIPOS = {
+  informativo:{label:'Informativo', icon:'info', desc:'Avisos do dia a dia'},
+  manutencao:{label:'Aviso de manutenção', icon:'construction', desc:'Obras, limpezas e interdições'},
+  assembleia:{label:'Convocação de assembleia', icon:'groups', desc:'Exige pauta e antecedência mínima'},
+  urgente:{label:'Urgente', icon:'warning', desc:'Dispara push e fixa no topo do mural'},
+};
+const SIN_OS_ST = {
+  aberta:['Aberta','warn'], aceita:['Aceita','mut'], andamento:['Em andamento','mut'], orcamento:['Aguardando sua aprovação','bad'],
+  concluida:['Concluída','ok'], validada:['Validada','ok'], devolvida:['Devolvida ao zelador','warn'],
+};
+const SIN_OC_ST = {
+  registrada:['Registrada','warn'], prenotificada:['Pré-notificada','mut'], defesa:['Prazo de defesa','bad'],
+  arquivada:['Arquivada','ok'], advertida:['Advertência registrada','mut'], multada:['Multa aplicada','bad'],
+};
+const SIN_NAV = {inicio:'sNavInicio', comunicados:'sNavComunicados', servicos:'sNavServicos', ocorrencias:'sNavOcorrencias', mais:'sNavMais'};
+
+/* ---------- navegação ---------- */
+function sinShowNav(on){
+  document.getElementById('globalNav').style.display = 'none';
+  document.getElementById('sindicoNav').style.display = on ? 'flex' : 'none';
+}
+function sinMarkNav(){
+  Object.entries(SIN_NAV).forEach(([k, id]) => {
+    const el = document.getElementById(id), on = k === sinTab;
+    el.classList.toggle('active', on);
+    if(on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  });
+}
+function sinGuard(){
+  if(currentProfile !== 'sindico'){ showToast('Área exclusiva do síndico'); return false; }
+  if(!SIN.aprovado){ sinPendingApproval(); return false; }
+  if(currentUser.mandatoFim && sinDaysTo(currentUser.mandatoFim) < 0){ sinBlocked(); return false; }
+  return true;
+}
+function sinGo(tab){
+  if(!sinGuard()) return;
+  sinTab = tab;
+  sinBackFn = null;
+  if(tab === 'inicio') return goToSindicoHome();
+  const R = {comunicados:sinRenderComunicados, servicos:sinRenderServicos, ocorrencias:sinRenderOcorrencias, mais:sinRenderMais}[tab];
+  const [title, sub, body] = R();
+  document.getElementById('sinTabTitle').textContent = title;
+  document.getElementById('sinTabSub').textContent = sub;
+  document.getElementById('sinTabBody').innerHTML = body;
+  sinShowNav(true); sinMarkNav();
+  showScreen('screen-sin-tab');
+  document.getElementById('sinTabBody').scrollTop = 0;
+}
+/* opts: {title, sub, body, actions, back, form}. form = tela de fluxo, sem barra inferior */
+function sinDetail(o){
+  sinBackFn = o.back || (() => sinGo(sinTab));
+  document.getElementById('sinDetTitle').textContent = o.title;
+  document.getElementById('sinDetSub').textContent = o.sub || '';
+  document.getElementById('sinDetBody').innerHTML = o.body;
+  document.getElementById('sinDetActions').innerHTML = o.actions || '';
+  sinShowNav(!o.form); sinMarkNav();
+  showScreen('screen-sin-detail');
+  document.querySelector('.phone').classList.toggle('no-nav', !!o.form);
+  document.getElementById('sinDetBody').scrollTop = 0;
+}
+function sinBack(){ const f = sinBackFn; if(f) f(); else sinGo(sinTab); }
+function sinErr(id, msg){ const el = document.getElementById(id); if(el) el.textContent = msg; if(msg){ const f = document.querySelector('[aria-invalid="true"]'); if(f) f.focus(); } return !msg; }
+function sinVal(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function sinMarkInvalid(ids){ ids.forEach(([id, bad]) => { const el = document.getElementById(id); if(el) el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }); }
+
+/* ---------- acesso: aprovação do Admin e mandato ---------- */
+function sinStatusScreen(icon, bad, title, text, buttons){
+  sinShowNav(false);
+  document.getElementById('sinStatusBody').innerHTML = `
+    <i class="material-symbols-outlined sin-status-ic ${bad ? 'bad' : ''}">${icon}</i>
+    <h2 style="font-family:'Quicksand',sans-serif;font-size:1.25rem;color:var(--sage-deep)">${title}</h2>
+    <p class="sin-p" style="margin:0 auto;max-width:300px">${text}</p>
+    <div class="sin-actions" style="margin-top:12px">${buttons}</div>`;
+  showScreen('screen-sin-status');
+}
+function sinPendingApproval(){
+  sinStatusScreen('hourglass_top', false, 'Cadastro enviado ao Admin',
+    `A administradora confere a ata de eleição e libera o seu painel. Você recebe um aviso assim que for aprovado.`,
+    `<button class="btn-primary" type="button" onclick="sinSimApprove()">Simular aprovação do Admin (demo)</button>
+     <button class="btn-ghost" type="button" onclick="logout()">Sair</button>`);
+}
+function sinSimApprove(){ SIN.aprovado = true; showToast('Admin aprovou o seu acesso'); goToSindicoHome(); }
+function sinBlocked(){
+  sinStatusScreen('lock', true, 'Acesso bloqueado: mandato vencido',
+    `O mandato terminou em ${formatBR(currentUser.mandatoFim)}. Seus dados e os do condomínio estão preservados. Envie a ata da nova eleição ou da prorrogação para o Admin liberar o painel.`,
+    `<button class="btn-primary" type="button" onclick="sinNovaAta()">Enviar nova ata</button>
+     <button class="btn-ghost" type="button" onclick="logout()">Sair</button>`);
+}
+function sinNovaAta(fromProfile){
+  const ini = sinToday() > new Date(currentUser.mandatoFim + 'T00:00:00') ? sinISO(sinToday()) : currentUser.mandatoFim;
+  sinDetail({title:'Nova ata de eleição', sub:'Renovação do mandato', form:true,
+    back: fromProfile ? sinPerfil : sinBlocked,
+    body:`<p class="sin-p">Anexe a ata e informe o novo período. O Admin confere e libera.</p>
+      <label class="field-label" for="sinAtaArq">Arquivo da ata (PDF ou foto)</label>
+      <input class="field-input" id="sinAtaArq" type="file" accept=".pdf,image/*">
+      <label class="field-label" for="sinAtaIni">Início do novo mandato</label>
+      <input class="field-input" id="sinAtaIni" type="date" value="${ini}">
+      <label class="field-label" for="sinAtaFim">Fim do novo mandato</label>
+      <input class="field-input" id="sinAtaFim" type="date">
+      <p class="sin-err" id="sinAtaErr" role="alert"></p>
+      <p class="sin-note">O mandato não pode passar de 2 anos (Código Civil, art. 1.347).</p>`,
+    actions:`<button class="btn-primary" type="button" onclick="sinEnviarAta()">Enviar ao Admin</button>`});
+}
+function sinEnviarAta(){
+  const arq = document.getElementById('sinAtaArq').files.length, i = sinVal('sinAtaIni'), f = sinVal('sinAtaFim');
+  let msg = '';
+  if(!arq) msg = 'Anexe o arquivo da ata.';
+  else if(!i || !f) msg = 'Preencha o início e o fim do mandato.';
+  else if(f <= i) msg = 'O fim precisa ser depois do início.';
+  else { const lim = new Date(i + 'T00:00:00'); lim.setFullYear(lim.getFullYear() + 2); if(new Date(f + 'T00:00:00') > lim) msg = 'O mandato não pode passar de 2 anos.'; else if(sinDaysTo(f) < 0) msg = 'O novo mandato já estaria vencido.'; }
+  sinMarkInvalid([['sinAtaArq', !arq], ['sinAtaIni', !i], ['sinAtaFim', !f || (msg && arq && i)]]);
+  if(!sinErr('sinAtaErr', msg)) return;
+  currentUser.mandatoInicio = i; currentUser.mandatoFim = f;
+  SIN.aprovado = false;
+  sinPendingApproval();
+}
+
+/* ---------- Início: só o que pede ação hoje ---------- */
+let sinPendList = [];
+function sinPendencias(){
+  const p = [];
+  SIN.os.filter(o => o.status === 'orcamento').forEach(o => p.push({ic:'request_quote', t:'Orçamento acima da alçada', d:o.titulo, go:() => sinOsDetail(o.id)}));
+  SIN.ocs.filter(o => o.status === 'defesa' && (o.defesa || sinDaysTo(o.prazo) < 0)).forEach(o => p.push({ic:'gavel', t:o.defesa ? 'Defesa a analisar' : 'Prazo de defesa vencido', d:o.titulo + ' · ' + o.unidade, go:() => sinOcDetail(o.id)}));
+  SIN.coms.filter(c => c.status === 'rascunho').forEach(c => p.push({ic:'edit_note', t:'Rascunho do ' + c.autor.toLowerCase(), d:c.titulo, go:() => sinComDetail(c.id)}));
+  SIN.docsVenc.filter(d => d.dias <= 30).forEach(d => p.push({ic:'event_busy', t:'Documento vencendo em ' + d.dias + ' dias', d:d.t, go:() => goToDocs()}));
+  SIN.cadastros.forEach(c => p.push({ic:'person_check', t:'Cadastro de prestador pendente', d:c.nome, go:() => { sinTab = 'mais'; sinCadastros(); }}));
+  const dm = currentUser.mandatoFim ? sinDaysTo(currentUser.mandatoFim) : 999;
+  if(dm <= 30) p.unshift({ic:'badge', t:'Mandato termina em ' + dm + (dm === 1 ? ' dia' : ' dias'), d:'Envie a ata da nova eleição', go:() => { sinTab = 'mais'; sinNovaAta(true); }});
+  return p;
+}
+function sinPendGo(i){ const p = sinPendList[i]; if(p) p.go(); }
+function goToSindicoHome(){
+  currentProfile = 'sindico';
+  sinTab = 'inicio';
+  if(!sinGuard()) return;
+  document.getElementById('sindicoAvatar').textContent = currentUser.inicial;
+  document.getElementById('sindicoGreeting').textContent = `Olá, ${currentUser.nome}`;
+  sinPendList = sinPendencias();
+  const dm = sinDaysTo(currentUser.mandatoFim);
+  const pend = sinPendList.length
+    ? `<ul class="faq-list">${sinPendList.map((p, i) => `<li><button class="faq-row" type="button" onclick="sinPendGo(${i})"><span class="doc-ic"><i class="material-symbols-outlined">${p.ic}</i></span><span class="t"><b>${sinEsc(p.t)}</b><small>${sinEsc(p.d)}</small></span><i class="material-symbols-outlined chev">chevron_right</i></button></li>`).join('')}</ul>`
+    : `<div class="faq-empty"><i class="material-symbols-outlined">task_alt</i><h3>Tudo em dia</h3><p>Nenhuma pendência pede a sua ação agora.</p></div>`;
+  const abertas = SIN.os.filter(o => !['validada','concluida'].includes(o.status)).length;
+  const ocAbertas = SIN.ocs.filter(o => ['registrada','prenotificada','defesa'].includes(o.status)).length;
+  document.getElementById('sindicoHomeBody').innerHTML = `
+    <div class="card">
+      <div class="invoice-row"><div><p class="label">Mandato atual</p><p class="value" style="font-size:1rem">${formatBR(currentUser.mandatoInicio)} a ${formatBR(currentUser.mandatoFim)}</p></div>
+      <span class="sin-pill ${dm <= 30 ? 'warn' : 'ok'}">${dm <= 30 ? 'Faltam ' + dm + ' dias' : 'Vigente'}</span></div>
+      <div class="invoice-breakdown"><span>Condomínio <b>${CONDO_NAME}</b></span></div>
+    </div>
+    <div class="section-title"><h2>Pendências de hoje</h2>${sinPendList.length ? `<span class="sin-badge" aria-label="${sinPendList.length} pendências">${sinPendList.length}</span>` : ''}</div>
+    ${pend}
+    <div class="section-title"><h2>Em andamento</h2></div>
+    <div class="space-item" onclick="sinGo('servicos')"><div class="ic"><i class="material-symbols-outlined">build</i></div><div class="info"><h3>${abertas} serviços abertos</h3><span>Acompanhe pelo zelador</span></div><i class="material-symbols-outlined chevron">chevron_right</i></div>
+    <div class="space-item" onclick="sinGo('ocorrencias')"><div class="ic"><i class="material-symbols-outlined">report</i></div><div class="info"><h3>${ocAbertas} ocorrências em curso</h3><span>Registradas, notificadas ou em defesa</span></div><i class="material-symbols-outlined chevron">chevron_right</i></div>`;
+  sinShowNav(true); sinMarkNav();
+  showScreen('screen-sindico-home');
+}
+
+/* ---------- Comunicados ---------- */
+let sinComFiltro = 'enviado';
+function sinRenderComunicados(){
+  const n = s => SIN.coms.filter(c => c.status === s).length;
+  const list = SIN.coms.filter(c => c.status === sinComFiltro);
+  const row = c => {
+    const t = SIN_COM_TIPOS[c.tipo];
+    let small = t.label + ' · ' + c.publico;
+    if(c.status === 'enviado'){ const [l, tot] = sinLeitura(c); small += ' · ' + Math.round(l / tot * 100) + '% leram'; }
+    if(c.status === 'agendado') small += ' · ' + formatBR(c.data);
+    if(c.status === 'rascunho') small = 'Rascunho do ' + c.autor.toLowerCase() + ' · ' + t.label;
+    return `<li><button class="faq-row" type="button" onclick="sinComDetail('${c.id}')"><span class="doc-ic"><i class="material-symbols-outlined">${t.icon}</i></span><span class="t"><b>${sinEsc(c.titulo)}</b><small>${sinEsc(small)}</small></span><i class="material-symbols-outlined chev">chevron_right</i></button></li>`;
+  };
+  const chip = (k, l) => `<button class="faq-chip" type="button" aria-pressed="${sinComFiltro === k}" onclick="sinComFiltro='${k}';sinGo('comunicados')">${l} (${n(k)})</button>`;
+  return ['Comunicados', 'Substitui o grupo de WhatsApp', `
+    <button class="btn-primary" type="button" style="margin-bottom:16px" onclick="sinNovoCom()">Novo comunicado</button>
+    <div class="docs-chips" role="group" aria-label="Filtrar comunicados">${chip('enviado','Enviados')}${chip('rascunho','Rascunhos')}${chip('agendado','Agendados')}</div>
+    ${list.length ? `<ul class="faq-list">${list.map(row).join('')}</ul>` : `<div class="faq-empty"><i class="material-symbols-outlined">inbox</i><h3>Nada por aqui</h3><p>Nenhum comunicado nesta lista.</p></div>`}`];
+}
+function sinLeitura(c){ const v = Object.values(c.leitura || {}); return [v.reduce((a, x) => a + x[0], 0), v.reduce((a, x) => a + x[1], 0) || 1]; }
+function sinComDetail(id){
+  const c = SIN.coms.find(x => x.id === id); if(!c) return sinGo('comunicados');
+  const t = SIN_COM_TIPOS[c.tipo];
+  const back = () => sinGo(sinTab);
+  let body = `<span class="sin-pill ${c.tipo === 'urgente' ? 'bad' : 'ok'}">${t.label}</span>
+    <h3 style="font-family:'Quicksand',sans-serif;font-size:1.0625rem;margin:10px 0 8px">${sinEsc(c.titulo)}</h3>
+    <p class="sin-p">${sinEsc(c.texto)}</p>
+    <div class="sin-row"><span>Público</span><span>${sinEsc(c.publico)}</span></div>`;
+  if(c.pauta) body += `<div class="sin-row"><span>Assembleia</span><span>${formatBR(c.dataAssembleia)} · pauta anexada</span></div>`;
+  let actions = '';
+  if(c.status === 'enviado'){
+    const [l, tot] = sinLeitura(c);
+    body += `<div class="sin-row"><span>Enviado em</span><span>${formatBR(c.data)}</span></div>
+      <div class="section-title" style="margin-top:16px"><h2>Painel de leitura</h2><span class="sin-pill ok">${Math.round(l / tot * 100)}% leram</span></div>
+      ${Object.entries(c.leitura).map(([torre, [a, b]]) => `<p style="font-size:0.8125rem;display:flex;justify-content:space-between"><span>${torre}</span><b>${a} de ${b} unidades</b></p><div class="sin-bar" role="img" aria-label="${torre}: ${Math.round(a / b * 100)}% leram"><i style="width:${Math.round(a / b * 100)}%"></i></div>`).join('')}
+      <p class="sin-note">O app guarda data e hora da entrega a cada unidade. Numa convocação, isso vale como prova (CC art. 1.354).</p>`;
+    actions = c.reforco ? `<button class="btn-outline" type="button" disabled style="margin:0;opacity:.6">Reforço pedido à portaria</button>`
+      : `<button class="btn-outline" type="button" style="margin:0" onclick="sinReforco('${c.id}')"><i class="material-symbols-outlined">campaign</i> Pedir à portaria que reforce com quem não leu</button>`;
+  } else if(c.status === 'rascunho'){
+    body += `<div class="sin-row"><span>Escrito por</span><span>${sinEsc(c.autor)}</span></div>
+      <label class="field-label" for="sinDevMotivo" style="margin-top:16px">Comentário para devolver (opcional para publicar)</label>
+      <textarea class="field-input" id="sinDevMotivo" placeholder="Ex.: incluir o horário de retorno"></textarea>
+      <p class="sin-err" id="sinDevErr" role="alert"></p>`;
+    actions = `<div class="sin-actions"><button class="btn-primary" type="button" onclick="sinPublicarRascunho('${c.id}')">Aprovar e publicar</button>
+      <button class="btn-outline" type="button" onclick="sinDevolverRascunho('${c.id}')">Devolver com comentário</button></div>`;
+  } else if(c.status === 'agendado'){
+    body += `<div class="sin-row"><span>Publica em</span><span>${formatBR(c.data)}</span></div>`;
+    actions = `<button class="btn-danger" type="button" style="margin:0" onclick="sinCancelarAgendado('${c.id}')">Cancelar agendamento</button>`;
+  }
+  sinDetail({title:'Comunicado', sub:t.label, body, actions, back});
+}
+function sinReforco(id){ SIN.coms.find(c => c.id === id).reforco = true; showToast('Portaria avisada: reforçar com quem não leu'); sinComDetail(id); }
+function sinPublicarRascunho(id){
+  const c = SIN.coms.find(x => x.id === id);
+  Object.assign(c, {status:'enviado', data:sinISO(sinToday()), leitura:{'Torre Aquário':[0,80], 'Torre Praça':[0,80]}});
+  showToast('Comunicado publicado no mural'); sinComFiltro = 'enviado'; sinComDetail(id);
+}
+function sinDevolverRascunho(id){
+  const m = sinVal('sinDevMotivo');
+  sinMarkInvalid([['sinDevMotivo', !m]]);
+  if(!sinErr('sinDevErr', m ? '' : 'Escreva o comentário para quem fez o rascunho.')) return;
+  const c = SIN.coms.find(x => x.id === id);
+  SIN.coms = SIN.coms.filter(x => x.id !== id);
+  showToast('Rascunho devolvido ao ' + c.autor.toLowerCase()); sinBack();
+}
+function sinCancelarAgendado(id){ SIN.coms.find(c => c.id === id).status = 'rascunho'; SIN.coms.find(c => c.id === id).autor = 'Síndico'; showToast('Agendamento cancelado; virou rascunho'); sinComDetail(id); }
+
+/* novo comunicado: tipo → público → conteúdo → revisar */
+function sinNovoCom(){ sinDraft = {step:1, tipo:null, publico:null, titulo:'', texto:'', pauta:false, dataAssembleia:'', quando:'agora', dataAgendada:''}; sinComStep(); }
+function sinComStep(){
+  const d = sinDraft, total = 4;
+  const back = () => { if(d.step > 1){ sinComCollect(); d.step--; sinComStep(); } else sinGo('comunicados'); };
+  const opt = (key, val, label, desc, icon) => `<div class="wizard-option" onclick="sinComPick('${key}','${val}')">${optionIcon(icon)}<div class="info"><h3>${label}</h3>${desc ? `<span>${desc}</span>` : ''}</div><div class="check ${d[key] === val ? 'checked' : ''}"><i class="material-symbols-outlined">check</i></div></div>`;
+  let title, body;
+  if(d.step === 1){
+    title = 'Tipo do comunicado';
+    body = `<p class="sin-note" style="margin:0 0 14px">O tipo muda as regras: convocação exige pauta e urgente dispara push.</p><div>${Object.entries(SIN_COM_TIPOS).map(([k, t]) => opt('tipo', k, t.label, t.desc, t.icon)).join('')}</div>`;
+  } else if(d.step === 2){
+    title = 'Quem recebe';
+    body = `<div>${[['Todos','Todas as unidades','groups'], ['Torre Aquário','Só esta torre','domain'], ['Torre Praça','Só esta torre','domain']].map(([v, s, i]) => opt('publico', v, v, s, i)).join('')}</div>
+      ${d.tipo === 'assembleia' ? '<p class="sin-note" style="margin-top:8px">Convocação de assembleia vai para todas as unidades.</p>' : ''}`;
+  } else if(d.step === 3){
+    title = 'Conteúdo';
+    body = `<label class="field-label" for="sinComTit">Título</label>
+      <input class="field-input" id="sinComTit" maxlength="80" value="${sinEsc(d.titulo)}" placeholder="Ex.: Interdição da piscina">
+      <label class="field-label" for="sinComTxt">Texto</label>
+      <textarea class="field-input" id="sinComTxt" placeholder="O que muda, quando e o que o morador precisa fazer">${sinEsc(d.texto)}</textarea>
+      ${d.tipo === 'assembleia' ? `<label class="field-label" for="sinComData">Data da assembleia</label>
+      <input class="field-input" id="sinComData" type="date" value="${d.dataAssembleia}">
+      <div class="space-item" id="sinComPauta" onclick="sinDraft.pauta=!sinDraft.pauta;sinComCollect();sinComStep()"><div class="info"><h3>Pauta anexada</h3><span>Obrigatória na convocação</span></div><div class="check ${d.pauta ? 'checked' : ''}"><i class="material-symbols-outlined">check</i></div></div>
+      <p class="sin-note">Antecedência mínima: ${SIN.antecedenciaAGE} dias (padrão; ajuste à convenção em Configurações).</p>` : ''}
+      <p class="sin-err" id="sinComErr" role="alert"></p>`;
+  } else {
+    title = 'Revisar e publicar';
+    const t = SIN_COM_TIPOS[d.tipo];
+    body = `<div class="card"><span class="sin-pill ${d.tipo === 'urgente' ? 'bad' : 'ok'}">${t.label}</span>
+      <h3 style="font-family:'Quicksand',sans-serif;font-size:1rem;margin:8px 0 6px">${sinEsc(d.titulo)}</h3><p class="sin-p" style="margin:0">${sinEsc(d.texto)}</p></div>
+      <div class="sin-row"><span>Público</span><span>${sinEsc(d.publico)}</span></div>
+      ${d.tipo === 'assembleia' ? `<div class="sin-row"><span>Assembleia</span><span>${formatBR(d.dataAssembleia)}</span></div>` : ''}
+      ${d.tipo === 'urgente' ? '<p class="sin-note" style="margin-top:12px">Urgente: o app envia push e fixa no topo do mural.</p>' : ''}
+      <div class="switch-row" style="margin-top:16px" role="group" aria-label="Quando publicar">
+        <button class="switch-btn ${d.quando === 'agora' ? 'active' : ''}" type="button" aria-pressed="${d.quando === 'agora'}" onclick="sinDraft.quando='agora';sinComStep()">Publicar agora</button>
+        <button class="switch-btn ${d.quando === 'agendar' ? 'active' : ''}" type="button" aria-pressed="${d.quando === 'agendar'}" ${d.tipo === 'urgente' ? 'disabled' : ''} onclick="sinDraft.quando='agendar';sinComStep()">Agendar</button>
+      </div>
+      ${d.quando === 'agendar' ? `<label class="field-label" for="sinComAg">Data de publicação</label><input class="field-input" id="sinComAg" type="date" min="${sinAddDays(1)}" value="${d.dataAgendada}">` : ''}
+      <p class="sin-err" id="sinComErr" role="alert"></p>`;
+  }
+  const ok = d.step === 1 ? !!d.tipo : d.step === 2 ? !!d.publico : true;
+  sinDetail({title, sub:`Novo comunicado · passo ${d.step} de ${total}`, body, form:true, back,
+    actions:`<button class="btn-primary" type="button" ${ok ? '' : 'disabled'} onclick="sinComNext()">${d.step === total ? (d.quando === 'agendar' ? 'Agendar' : 'Publicar') : 'Continuar'}</button>`});
+}
+function sinComPick(k, v){ sinDraft[k] = v; if(k === 'tipo' && v === 'assembleia') sinDraft.publico = 'Todos'; if(k === 'tipo' && v === 'urgente') sinDraft.quando = 'agora'; sinComStep(); }
+function sinComCollect(){
+  const d = sinDraft;
+  if(document.getElementById('sinComTit')) d.titulo = sinVal('sinComTit');
+  if(document.getElementById('sinComTxt')) d.texto = sinVal('sinComTxt');
+  if(document.getElementById('sinComData')) d.dataAssembleia = sinVal('sinComData');
+  if(document.getElementById('sinComAg')) d.dataAgendada = sinVal('sinComAg');
+}
+function sinComNext(){
+  const d = sinDraft; sinComCollect();
+  if(d.step === 2 && d.tipo === 'assembleia' && d.publico !== 'Todos'){ d.publico = 'Todos'; }
+  if(d.step === 3){
+    let msg = '';
+    if(!d.titulo || !d.texto) msg = 'Preencha título e texto.';
+    else if(d.tipo === 'assembleia'){
+      if(!d.dataAssembleia) msg = 'Informe a data da assembleia.';
+      else if(sinDaysTo(d.dataAssembleia) < SIN.antecedenciaAGE) msg = `A convocação precisa de ${SIN.antecedenciaAGE} dias de antecedência.`;
+      else if(!d.pauta) msg = 'Anexe a pauta para convocar a assembleia.';
+    }
+    sinMarkInvalid([['sinComTit', !d.titulo], ['sinComTxt', !d.texto], ['sinComData', d.tipo === 'assembleia' && (!d.dataAssembleia || sinDaysTo(d.dataAssembleia) < SIN.antecedenciaAGE)]]);
+    if(!sinErr('sinComErr', msg)) return;
+  }
+  if(d.step === 4){
+    if(d.quando === 'agendar' && (!d.dataAgendada || sinDaysTo(d.dataAgendada) < 1)){ sinMarkInvalid([['sinComAg', true]]); return sinErr('sinComErr', 'Escolha uma data a partir de amanhã.'); }
+    const c = {id:'c' + Date.now(), tipo:d.tipo, titulo:d.titulo, texto:d.texto, publico:d.publico, pauta:d.pauta, dataAssembleia:d.dataAssembleia,
+      status: d.quando === 'agendar' ? 'agendado' : 'enviado', data: d.quando === 'agendar' ? d.dataAgendada : sinISO(sinToday())};
+    if(c.status === 'enviado') c.leitura = d.publico === 'Todos' ? {'Torre Aquário':[0,80], 'Torre Praça':[0,80]} : {[d.publico]:[0,80]};
+    SIN.coms.unshift(c);
+    sinDraft = null;
+    showToast(c.status === 'agendado' ? 'Comunicado agendado' : d.tipo === 'urgente' ? 'Publicado: push enviado e fixado no mural' : 'Comunicado publicado no mural');
+    sinComFiltro = c.status; sinTab = 'comunicados'; sinComDetail(c.id);
+    return;
+  }
+  d.step++; sinComStep();
+}
+
+/* ---------- Serviços (OS) ---------- */
+let sinOsFiltro = 'abertas';
+function sinRenderServicos(){
+  const ab = o => !['validada','concluida'].includes(o.status);
+  const list = SIN.os.filter(o => sinOsFiltro === 'abertas' ? ab(o) : !ab(o));
+  const chip = (k, l, n) => `<button class="faq-chip" type="button" aria-pressed="${sinOsFiltro === k}" onclick="sinOsFiltro='${k}';sinGo('servicos')">${l} (${n})</button>`;
+  return ['Serviços', 'Você pede, o zelador coordena', `
+    <button class="btn-primary" type="button" style="margin-bottom:16px" onclick="sinNovaOs()">Nova solicitação</button>
+    <div class="docs-chips" role="group" aria-label="Filtrar serviços">${chip('abertas','Abertas', SIN.os.filter(ab).length)}${chip('fechadas','Concluídas', SIN.os.filter(o => !ab(o)).length)}</div>
+    ${list.length ? `<ul class="faq-list">${list.map(o => `<li><button class="faq-row" type="button" onclick="sinOsDetail('${o.id}')"><span class="doc-ic"><i class="material-symbols-outlined">build</i></span><span class="t"><b>${sinEsc(o.titulo)}</b><small>${sinEsc(o.local)} · ${SIN_OS_ST[o.status][0]}</small></span><i class="material-symbols-outlined chev">chevron_right</i></button></li>`).join('')}</ul>`
+      : `<div class="faq-empty"><i class="material-symbols-outlined">inbox</i><h3>Nenhum serviço aqui</h3><p>Use "Nova solicitação" para pedir um serviço ao zelador.</p></div>`}`];
+}
+function sinOsDetail(id){
+  const o = SIN.os.find(x => x.id === id); if(!o) return sinGo('servicos');
+  const st = SIN_OS_ST[o.status];
+  let body = `<span class="sin-pill ${st[1]}">${st[0]}</span>
+    <h3 style="font-family:'Quicksand',sans-serif;font-size:1.0625rem;margin:10px 0 10px">${sinEsc(o.titulo)}</h3>
+    <div class="sin-row"><span>Local</span><span>${sinEsc(o.local)}</span></div>
+    <div class="sin-row"><span>Para</span><span>${sinEsc(o.para)}</span></div>
+    <div class="sin-row"><span>Prioridade</span><span>${sinEsc(o.prioridade)}</span></div>
+    ${o.prazo ? `<div class="sin-row"><span>Prazo</span><span>${formatBR(o.prazo)}</span></div>` : ''}
+    ${o.custo ? `<div class="sin-row"><span>Custo</span><span>${sinMoney(o.custo)}</span></div>` : ''}`;
+  let actions = '';
+  if(o.status === 'orcamento'){
+    const min = Math.min(...o.cotacoes.map(c => c[1]));
+    body += `<div class="section-title" style="margin-top:18px"><h2>Aprovar orçamento</h2></div>
+      <p class="sin-note" style="margin:0 0 10px">A alçada do zelador é ${sinMoney(SIN.alcada)}. Escolha uma das cotações.</p>
+      <div>${o.cotacoes.map((c, i) => `<div class="wizard-option" onclick="sinOsPick('${o.id}',${i})">${optionIcon('request_quote')}<div class="info"><h3>${sinEsc(c[0])}</h3><span>${sinMoney(c[1])}${c[1] === min ? ' · menor preço' : ''}</span></div><div class="check ${o.escolha === i ? 'checked' : ''}"><i class="material-symbols-outlined">check</i></div></div>`).join('')}</div>
+      <label class="field-label" for="sinOsMotivo" style="margin-top:8px">Motivo (obrigatório para recusar)</label>
+      <textarea class="field-input" id="sinOsMotivo" placeholder="Ex.: pedir mais uma cotação"></textarea>
+      <p class="sin-err" id="sinOsErr" role="alert"></p>`;
+    actions = `<div class="sin-actions"><button class="btn-primary" type="button" ${o.escolha == null ? 'disabled' : ''} onclick="sinOsAprovar('${o.id}')">Aprovar orçamento</button>
+      <button class="btn-danger" type="button" onclick="sinOsRecusar('${o.id}')">Recusar e devolver ao zelador</button></div>`;
+  }
+  body += `<div class="section-title" style="margin-top:18px"><h2>Linha do tempo</h2></div>
+    <ol class="sin-tl">${o.hist.map(h => `<li>${sinEsc(h[0])}<small>${formatBR(sinAddDays(h[1]))}</small></li>`).join('')}</ol>`;
+  sinDetail({title:'Ordem de serviço', sub:o.local, body, actions, back:() => sinGo(sinTab)});
+}
+function sinOsPick(id, i){ const o = SIN.os.find(x => x.id === id); const m = sinVal('sinOsMotivo'); o.escolha = i; sinOsDetail(id); const el = document.getElementById('sinOsMotivo'); if(el) el.value = m; }
+function sinOsAprovar(id){
+  const o = SIN.os.find(x => x.id === id); if(o.escolha == null) return;
+  const c = o.cotacoes[o.escolha];
+  Object.assign(o, {status:'andamento', custo:c[1], para:'Prestador'}); o.hist.push(['Orçamento aprovado pelo síndico: ' + c[0], 0]);
+  showToast('Orçamento aprovado. O zelador agenda o prestador.'); sinOsDetail(id);
+}
+function sinOsRecusar(id){
+  const m = sinVal('sinOsMotivo');
+  sinMarkInvalid([['sinOsMotivo', !m]]);
+  if(!sinErr('sinOsErr', m ? '' : 'Escreva o motivo para o zelador.')) return;
+  const o = SIN.os.find(x => x.id === id);
+  o.status = 'devolvida'; o.hist.push(['Recusado pelo síndico: ' + m, 0]);
+  showToast('Devolvido ao zelador com o motivo'); sinOsDetail(id);
+}
+function sinNovaOs(){
+  sinDetail({title:'Nova solicitação', sub:'Vira uma OS para o zelador', form:true, back:() => sinGo('servicos'),
+    body:`<label class="field-label" for="sinOsTit">O que precisa ser feito</label>
+      <input class="field-input" id="sinOsTit" maxlength="80" placeholder="Ex.: Trocar lâmpada do hall">
+      <label class="field-label" for="sinOsLocal">Local</label>
+      <input class="field-input" id="sinOsLocal" maxlength="60" placeholder="Ex.: Hall da Torre Aquário">
+      <label class="field-label" for="sinOsPara">Encaminhar para</label>
+      <select class="field-input" id="sinOsPara"><option>Zelador</option><option>Equipe de limpeza</option><option>Prestador (zelador escolhe)</option></select>
+      <label class="field-label" for="sinOsPrio">Prioridade</label>
+      <select class="field-input" id="sinOsPrio"><option>Baixa</option><option selected>Média</option><option>Alta</option></select>
+      <label class="field-label" for="sinOsPrazo">Prazo desejado</label>
+      <input class="field-input" id="sinOsPrazo" type="date" min="${sinISO(sinToday())}">
+      <label class="field-label" for="sinOsFoto">Foto (opcional)</label>
+      <input class="field-input" id="sinOsFoto" type="file" accept="image/*">
+      <p class="sin-err" id="sinNovaOsErr" role="alert"></p>`,
+    actions:`<button class="btn-primary" type="button" onclick="sinCriarOs()">Criar solicitação</button>`});
+}
+function sinCriarOs(){
+  const t = sinVal('sinOsTit'), l = sinVal('sinOsLocal'), p = sinVal('sinOsPrazo');
+  let msg = !t || !l ? 'Preencha o que precisa ser feito e o local.' : (p && sinDaysTo(p) < 0 ? 'O prazo não pode estar no passado.' : '');
+  sinMarkInvalid([['sinOsTit', !t], ['sinOsLocal', !l], ['sinOsPrazo', !!(p && sinDaysTo(p) < 0)]]);
+  if(!sinErr('sinNovaOsErr', msg)) return;
+  const o = {id:'os' + Date.now(), titulo:t, local:l, para:sinVal('sinOsPara'), prioridade:sinVal('sinOsPrio'), prazo:p, status:'aberta', hist:[['Solicitada pelo síndico; zelador recebeu cópia', 0]]};
+  SIN.os.unshift(o); sinOsFiltro = 'abertas'; sinTab = 'servicos';
+  showToast('OS criada. O zelador recebeu uma cópia.'); sinOsDetail(o.id);
+}
+
+/* ---------- Ocorrências: degraus impostos pela tela ---------- */
+let sinOcFiltro = 'curso';
+function sinOcCurso(o){ return ['registrada','prenotificada','defesa'].includes(o.status); }
+function sinRenderOcorrencias(){
+  const list = SIN.ocs.filter(o => sinOcFiltro === 'curso' ? sinOcCurso(o) : !sinOcCurso(o));
+  const chip = (k, l, n) => `<button class="faq-chip" type="button" aria-pressed="${sinOcFiltro === k}" onclick="sinOcFiltro='${k}';sinGo('ocorrencias')">${l} (${n})</button>`;
+  return ['Ocorrências', 'Qualquer perfil registra; só você notifica e multa', `
+    <button class="btn-primary" type="button" style="margin-bottom:16px" onclick="sinNovaOc()">Registrar ocorrência</button>
+    <div class="docs-chips" role="group" aria-label="Filtrar ocorrências">${chip('curso','Em curso', SIN.ocs.filter(sinOcCurso).length)}${chip('encerradas','Encerradas', SIN.ocs.filter(o => !sinOcCurso(o)).length)}</div>
+    ${list.length ? `<ul class="faq-list">${list.map(o => `<li><button class="faq-row" type="button" onclick="sinOcDetail('${o.id}')"><span class="doc-ic"><i class="material-symbols-outlined">report</i></span><span class="t"><b>${sinEsc(o.titulo)}</b><small>${sinEsc(o.unidade)} · ${SIN_OC_ST[o.status][0]}</small></span><i class="material-symbols-outlined chev">chevron_right</i></button></li>`).join('')}</ul>`
+      : `<div class="faq-empty"><i class="material-symbols-outlined">inbox</i><h3>Nenhuma ocorrência aqui</h3><p>Ocorrências registradas por qualquer perfil aparecem nesta caixa.</p></div>`}`];
+}
+function sinOcSugestao(o){ return o.reinc === 0 ? 'individual' : 'formal'; }
+function sinOcDetail(id){
+  const o = SIN.ocs.find(x => x.id === id); if(!o) return sinGo('ocorrencias');
+  const st = SIN_OC_ST[o.status];
+  let body = `<span class="sin-pill ${st[1]}">${st[0]}</span>
+    <h3 style="font-family:'Quicksand',sans-serif;font-size:1.0625rem;margin:10px 0 10px">${sinEsc(o.titulo)}</h3>
+    <div class="sin-row"><span>Unidade</span><span>${sinEsc(o.unidade)}</span></div>
+    <div class="sin-row"><span>Registrada por</span><span>${sinEsc(o.origem)}</span></div>
+    <div class="sin-row"><span>Data</span><span>${formatBR(o.data)}</span></div>
+    <div class="sin-row"><span>Regra</span><span>${sinEsc(o.artigo || 'A definir')}</span></div>
+    <div class="sin-row"><span>Histórico da unidade (12 meses)</span><span>${o.reinc === 0 ? 'Primeira vez' : o.reinc + (o.reinc === 1 ? ' ocorrência' : ' ocorrências')}</span></div>
+    <p class="sin-p" style="margin-top:12px"><b>Evidência:</b> ${sinEsc(o.evid)}</p>`;
+  let actions = '';
+  const deg = (k, label, desc, icon) => `<div class="wizard-option" onclick="sinOcDegrau('${o.id}','${k}')">${optionIcon(icon)}<div class="info"><h3>${label}${sinOcSugestao(o) === k ? ' <span class="sin-pill ok">Sugerido</span>' : ''}</h3><span>${desc}</span></div><i class="material-symbols-outlined chevron">chevron_right</i></div>`;
+  if(o.status === 'registrada' || o.status === 'prenotificada'){
+    body += `<div class="section-title" style="margin-top:12px"><h2>Próximo degrau</h2></div>
+      <p class="sin-note" style="margin:0 0 10px">O app sugere pelo histórico da unidade. A multa só aparece depois da defesa.</p>
+      <div>${o.status === 'registrada' ? deg('individual','Pré-notificação individual','Mensagem educativa para a unidade','mail') + deg('coletiva','Pré-notificação coletiva','Lembrete no mural, sem citar a unidade','campaign') : ''}
+      ${deg('formal','Notificação formal','Cita a regra e abre ' + SIN.prazoDefesa + ' dias para defesa','gavel')}
+      ${deg('arquivar','Arquivar','Não houve infração','inventory')}</div>`;
+  } else if(o.status === 'defesa'){
+    const vencido = sinDaysTo(o.prazo) < 0, pode = !!o.defesa || vencido;
+    body += `<div class="sin-row"><span>Prazo de defesa</span><span>${formatBR(o.prazo)}${vencido ? ' (vencido)' : ''}</span></div>
+      ${o.defesa ? `<p class="field-label" style="margin-top:14px">Defesa do morador</p><div class="sin-quote">${sinEsc(o.defesa)}</div>` : `<p class="sin-p" style="margin-top:14px">${vencido ? 'O morador não apresentou defesa no prazo.' : 'Aguardando a defesa do morador.'}</p>`}`;
+    if(pode){
+      body += `<label class="field-label" for="sinOcJust">Justificativa da decisão</label>
+        <textarea class="field-input" id="sinOcJust" placeholder="Por que você decidiu assim"></textarea>
+        <p class="sin-err" id="sinOcErr" role="alert"></p>`;
+      actions = `<div class="sin-actions"><button class="btn-outline" type="button" onclick="sinOcDecidir('${o.id}','arquivada')">Arquivar</button>
+        <button class="btn-outline" type="button" onclick="sinOcDecidir('${o.id}','advertida')">Registrar advertência</button>
+        <button class="btn-danger" type="button" onclick="sinOcMulta('${o.id}')">Aplicar multa</button></div>`;
+    } else {
+      body += `<p class="sin-note">A decisão e a multa ficam bloqueadas até a defesa chegar ou o prazo vencer (STJ, REsp 1.365.279-SP).</p>
+        <button class="btn-ghost" type="button" onclick="sinOcSimPrazo('${o.id}')">Simular prazo vencido (demo)</button>`;
+    }
+  } else {
+    body += `${o.decisao ? `<p class="field-label" style="margin-top:14px">Decisão</p><div class="sin-quote">${sinEsc(o.decisao)}</div>` : ''}
+      ${o.valor ? `<div class="sin-row"><span>Multa</span><span>${sinMoney(o.valor)}</span></div><p class="sin-note" style="margin-top:12px">Fase 2: a multa entra no boleto do mês seguinte. No MVP, o registro vai para a administradora.</p>` : ''}`;
+  }
+  sinDetail({title:'Ocorrência', sub:o.unidade, body, actions, back:() => sinGo(sinTab)});
+}
+function sinOcDegrau(id, k){
+  const o = SIN.ocs.find(x => x.id === id);
+  const textos = {
+    individual:['Pré-notificação individual', `Olá! Recebemos um registro sobre "${o.titulo}" na sua unidade. Contamos com sua colaboração para manter a boa convivência.`],
+    coletiva:['Pré-notificação coletiva', `Lembrete a todos: ${o.artigo || 'regras do regimento'}. Contamos com a colaboração de todos.`],
+    formal:['Notificação formal', `Notificamos a unidade sobre "${o.titulo}", com base em: ${o.artigo || 'regimento interno'}. Você tem ${SIN.prazoDefesa} dias para apresentar defesa pelo app.`],
+    arquivar:['Arquivar ocorrência', 'A ocorrência sai da caixa e fica no histórico da unidade, sem contar como reincidência.'],
+  }[k];
+  sinDetail({title:textos[0], sub:o.titulo, form:true, back:() => sinOcDetail(id),
+    body:`${k === 'coletiva' ? '<p class="sin-note" style="margin:0 0 12px">A coletiva nunca identifica a unidade: expor o morador no mural gera dano moral e fere a LGPD.</p>' : ''}
+      <label class="field-label" for="sinOcTxt">${k === 'arquivar' ? 'Motivo' : 'Mensagem (modelo pronto, pode editar)'}</label>
+      <textarea class="field-input" id="sinOcTxt">${k === 'arquivar' ? '' : sinEsc(textos[1])}</textarea>
+      ${k === 'arquivar' ? `<p class="sin-note">${textos[1]}</p>` : ''}
+      <p class="sin-err" id="sinOcDegErr" role="alert"></p>`,
+    actions:`<button class="btn-primary" type="button" onclick="sinOcEnviar('${id}','${k}')">${k === 'arquivar' ? 'Arquivar' : 'Enviar'}</button>`});
+}
+function sinOcEnviar(id, k){
+  const txt = sinVal('sinOcTxt');
+  sinMarkInvalid([['sinOcTxt', !txt]]);
+  if(!sinErr('sinOcDegErr', txt ? '' : (k === 'arquivar' ? 'Escreva o motivo do arquivamento.' : 'A mensagem não pode ficar vazia.'))) return;
+  const o = SIN.ocs.find(x => x.id === id);
+  if(k === 'arquivar'){ o.status = 'arquivada'; o.decisao = txt; showToast('Ocorrência arquivada'); }
+  else if(k === 'formal'){ o.status = 'defesa'; o.prazo = sinAddDays(SIN.prazoDefesa); o.defesa = null; showToast('Notificação enviada; prazo de defesa aberto'); }
+  else { o.status = 'prenotificada'; showToast(k === 'coletiva' ? 'Lembrete publicado no mural, sem citar a unidade' : 'Pré-notificação enviada à unidade'); }
+  sinOcDetail(id);
+}
+function sinOcSimPrazo(id){ SIN.ocs.find(x => x.id === id).prazo = sinAddDays(-1); sinOcDetail(id); }
+function sinOcDecidir(id, st){
+  const j = sinVal('sinOcJust');
+  sinMarkInvalid([['sinOcJust', !j]]);
+  if(!sinErr('sinOcErr', j ? '' : 'Escreva a justificativa: ela vai para o morador e para o histórico.')) return;
+  const o = SIN.ocs.find(x => x.id === id);
+  o.status = st; o.decisao = j;
+  showToast(st === 'arquivada' ? 'Ocorrência arquivada' : 'Advertência registrada'); sinOcDetail(id);
+}
+function sinOcMulta(id){
+  const j = sinVal('sinOcJust');
+  sinMarkInvalid([['sinOcJust', !j]]);
+  if(!sinErr('sinOcErr', j ? '' : 'Escreva a justificativa antes de multar.')) return;
+  const max = SIN.contribuicao * 5;
+  sinDetail({title:'Aplicar multa', sub:SIN.ocs.find(x => x.id === id).titulo, form:true, back:() => sinOcDetail(id),
+    body:`<p class="sin-p">Teto legal: até 5 vezes a contribuição mensal (CC art. 1.336, §2º). Acima disso, só com aprovação em assembleia.</p>
+      <div class="sin-row"><span>Contribuição mensal</span><span>${sinMoney(SIN.contribuicao)}</span></div>
+      <div class="sin-row" style="margin-bottom:16px"><span>Teto</span><span>${sinMoney(max)}</span></div>
+      <label class="field-label" for="sinMultaVal">Valor da multa (R$)</label>
+      <input class="field-input" id="sinMultaVal" type="number" inputmode="decimal" min="1" max="${max}" step="0.01" placeholder="Ex.: 425">
+      <p class="sin-err" id="sinMultaErr" role="alert"></p>
+      <input type="hidden" id="sinMultaJust" value="${sinEsc(j)}">`,
+    actions:`<button class="btn-danger" type="button" style="margin:0" onclick="sinOcMultar('${id}')">Confirmar multa</button>`});
+}
+function sinOcMultar(id){
+  const v = parseFloat(String(sinVal('sinMultaVal')).replace(',', '.')), max = SIN.contribuicao * 5;
+  const msg = !(v > 0) ? 'Informe um valor maior que zero.' : v > max ? `O valor passa do teto de ${sinMoney(max)}.` : '';
+  sinMarkInvalid([['sinMultaVal', !!msg]]);
+  if(!sinErr('sinMultaErr', msg)) return;
+  const o = SIN.ocs.find(x => x.id === id);
+  Object.assign(o, {status:'multada', valor:v, decisao:sinVal('sinMultaJust'), reinc:o.reinc + 1});
+  showToast('Multa registrada'); sinOcDetail(id);
+}
+function sinNovaOc(){
+  sinDetail({title:'Registrar ocorrência', sub:'Entra na caixa como Registrada', form:true, back:() => sinGo('ocorrencias'),
+    body:`<label class="field-label" for="sinOcTit">O que aconteceu</label>
+      <input class="field-input" id="sinOcTit" maxlength="80" placeholder="Ex.: Lixo deixado no corredor">
+      <label class="field-label" for="sinOcTorre">Torre</label>
+      <select class="field-input" id="sinOcTorre">${TORRES.map(t => `<option>${t}</option>`).join('')}</select>
+      <label class="field-label" for="sinOcUni">Unidade</label>
+      <input class="field-input" id="sinOcUni" maxlength="5" placeholder="Ex.: 161A">
+      <label class="field-label" for="sinOcArt">Regra (opcional)</label>
+      <input class="field-input" id="sinOcArt" maxlength="80" placeholder="Ex.: Regimento interno, coleta de lixo">
+      <label class="field-label" for="sinOcEv">Evidência</label>
+      <textarea class="field-input" id="sinOcEv" placeholder="O que foi visto, quando e por quem"></textarea>
+      <p class="sin-err" id="sinNovaOcErr" role="alert"></p>`,
+    actions:`<button class="btn-primary" type="button" onclick="sinCriarOc()">Registrar</button>`});
+}
+function sinCriarOc(){
+  const t = sinVal('sinOcTit'), u = sinVal('sinOcUni').toUpperCase(), ev = sinVal('sinOcEv');
+  const uOk = /^\d{1,3}[AB]$/.test(u);
+  const msg = !t || !ev ? 'Preencha o que aconteceu e a evidência.' : !uOk ? 'Unidade no formato número + lado, ex.: 161A.' : '';
+  sinMarkInvalid([['sinOcTit', !t], ['sinOcEv', !ev], ['sinOcUni', !uOk]]);
+  if(!sinErr('sinNovaOcErr', msg)) return;
+  const unidade = sinVal('sinOcTorre') + ' · ' + u;
+  const reinc = SIN.ocs.filter(o => o.unidade === unidade && o.status !== 'arquivada').length;
+  const o = {id:'oc' + Date.now(), titulo:t, unidade, origem:'Síndico', artigo:sinVal('sinOcArt'), status:'registrada', reinc, data:sinISO(sinToday()), evid:ev};
+  SIN.ocs.unshift(o); sinOcFiltro = 'curso'; sinTab = 'ocorrencias';
+  showToast('Ocorrência registrada'); sinOcDetail(o.id);
+}
+
+/* ---------- Mais ---------- */
+function sinRenderMais(){
+  const item = (ic, t, d, go, badge) => `<div class="space-item" onclick="${go}"><div class="ic"><i class="material-symbols-outlined">${ic}</i></div><div class="info"><h3>${t}</h3><span>${d}</span></div>${badge ? `<span class="sin-badge">${badge}</span>` : '<i class="material-symbols-outlined chevron">chevron_right</i>'}</div>`;
+  return ['Mais', 'O que é mensal', `
+    ${item('folder','Documentos','Acervo, quem vê cada arquivo e validades','goToDocs()', SIN.docsVenc.filter(d => d.dias <= 30).length)}
+    ${item('person_add','Cadastros e aprovações','Prestadores e indicação de moradores','sinCadastros()', SIN.cadastros.length)}
+    ${item('tune','Configurações do condomínio','Alçada, prazos e delegações','sinConfig()')}
+    ${item('badge','Perfil e mandato','Seus dados, mandato e subsíndico','sinPerfil()')}`];
+}
+function sinCadastros(){
+  sinDetail({title:'Cadastros e aprovações', sub:'Pendências primeiro', back:() => sinGo('mais'),
+    body:`<div class="section-title"><h2>Prestadores aguardando</h2></div>
+      ${SIN.cadastros.length ? SIN.cadastros.map(c => `<div class="card"><h3 style="font-size:0.9375rem">${sinEsc(c.nome)}</h3>
+        <p class="sin-note" style="margin:4px 0 10px">${sinEsc(c.servico)} · convite ${sinEsc(c.convite.toLowerCase())}</p>
+        <div class="sin-row"><span>Documentos</span><span>${sinEsc(c.docs)}</span></div>
+        <div style="display:flex;gap:8px;margin-top:12px"><button class="btn-primary" type="button" style="flex:1" onclick="sinCadAprovar('${c.id}')">Aprovar</button><button class="btn-danger" type="button" style="flex:1;margin:0" onclick="sinCadRecusar('${c.id}')">Recusar</button></div></div>`).join('')
+        : `<div class="faq-empty"><i class="material-symbols-outlined">task_alt</i><h3>Nenhum cadastro pendente</h3><p>Novos prestadores aparecem aqui depois do convite.</p></div>`}
+      <div class="space-item" onclick="sinConvidarPrestador()"><div class="ic"><i class="material-symbols-outlined">group_add</i></div><div class="info"><h3>Convidar prestador</h3><span>Individual ou por lista</span></div><i class="material-symbols-outlined chevron">chevron_right</i></div>
+      <div class="space-item" onclick="sinIndicarMorador()"><div class="ic"><i class="material-symbols-outlined">person_add</i></div><div class="info"><h3>Indicar morador</h3><span>O Admin aprova e envia o link</span></div><i class="material-symbols-outlined chevron">chevron_right</i></div>
+      ${SIN.indicacoes.length ? `<div class="section-title" style="margin-top:8px"><h2>Indicações enviadas</h2></div>${SIN.indicacoes.map(i => `<div class="sin-row"><span>${sinEsc(i)}</span><span><span class="sin-pill warn">Aguardando Admin</span></span></div>`).join('')}` : ''}
+      ${SIN.deleg.zeladorPrestador ? '<p class="sin-note" style="margin-top:12px">Delegação ligada: o zelador também vê e aprova estes cadastros.</p>' : ''}`});
+}
+function sinCadAprovar(id){ const c = SIN.cadastros.find(x => x.id === id); SIN.cadastros = SIN.cadastros.filter(x => x.id !== id); showToast(c.nome + ' liberado para receber OS'); sinCadastros(); }
+function sinCadRecusar(id){
+  const c = SIN.cadastros.find(x => x.id === id);
+  sinDetail({title:'Recusar cadastro', sub:c.nome, form:true, back:sinCadastros,
+    body:`<label class="field-label" for="sinCadMotivo">Motivo (vai para o prestador)</label><textarea class="field-input" id="sinCadMotivo" placeholder="Ex.: falta o seguro de responsabilidade civil"></textarea><p class="sin-err" id="sinCadErr" role="alert"></p>`,
+    actions:`<button class="btn-danger" type="button" style="margin:0" onclick="sinCadRecusarOk('${id}')">Recusar cadastro</button>`});
+}
+function sinCadRecusarOk(id){
+  const m = sinVal('sinCadMotivo');
+  sinMarkInvalid([['sinCadMotivo', !m]]);
+  if(!sinErr('sinCadErr', m ? '' : 'Escreva o motivo da recusa.')) return;
+  SIN.cadastros = SIN.cadastros.filter(x => x.id !== id); showToast('Cadastro recusado com motivo'); sinCadastros();
+}
+function sinConvidarPrestador(){
+  sinDetail({title:'Convidar prestador', sub:'Ele completa o próprio cadastro', form:true, back:sinCadastros,
+    body:`<label class="field-label" for="sinPrNome">Empresa ou profissional</label><input class="field-input" id="sinPrNome" maxlength="80">
+      <label class="field-label" for="sinPrServ">Serviço</label><input class="field-input" id="sinPrServ" maxlength="60" placeholder="Ex.: Manutenção de bombas">
+      <label class="field-label" for="sinPrMail">E-mail para o convite</label><input class="field-input" id="sinPrMail" type="email" placeholder="email@exemplo.com">
+      <p class="sin-err" id="sinPrErr" role="alert"></p>`,
+    actions:`<button class="btn-primary" type="button" onclick="sinConvidarOk()">Enviar convite</button>`});
+}
+function sinConvidarOk(){
+  const n = sinVal('sinPrNome'), sv = sinVal('sinPrServ'), m = sinVal('sinPrMail');
+  const mOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+  const msg = !n || !sv ? 'Preencha o nome e o serviço.' : !mOk ? 'E-mail inválido.' : '';
+  sinMarkInvalid([['sinPrNome', !n], ['sinPrServ', !sv], ['sinPrMail', !mOk]]);
+  if(!sinErr('sinPrErr', msg)) return;
+  showToast('Convite enviado. O cadastro aparece aqui quando o prestador completar.'); sinCadastros();
+}
+function sinIndicarMorador(){
+  sinDetail({title:'Indicar morador', sub:'Quem aprova é o Admin', form:true, back:sinCadastros,
+    body:`<label class="field-label" for="sinIndNome">Nome completo</label><input class="field-input" id="sinIndNome" maxlength="80" oninput="maskLettersOnly(this)">
+      <label class="field-label" for="sinIndTorre">Torre</label><select class="field-input" id="sinIndTorre">${TORRES.map(t => `<option>${t}</option>`).join('')}</select>
+      <label class="field-label" for="sinIndUni">Unidade</label><input class="field-input" id="sinIndUni" maxlength="5" placeholder="Ex.: 161A">
+      <label class="field-label" for="sinIndMail">E-mail</label><input class="field-input" id="sinIndMail" type="email" placeholder="email@exemplo.com">
+      <p class="sin-err" id="sinIndErr" role="alert"></p>`,
+    actions:`<button class="btn-primary" type="button" onclick="sinIndicarOk()">Enviar ao Admin</button>`});
+}
+function sinIndicarOk(){
+  const n = sinVal('sinIndNome'), u = sinVal('sinIndUni').toUpperCase(), m = sinVal('sinIndMail');
+  const uOk = /^\d{1,3}[AB]$/.test(u), mOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+  const msg = !n ? 'Informe o nome.' : !uOk ? 'Unidade no formato número + lado, ex.: 161A.' : !mOk ? 'E-mail inválido.' : '';
+  sinMarkInvalid([['sinIndNome', !n], ['sinIndUni', !uOk], ['sinIndMail', !mOk]]);
+  if(!sinErr('sinIndErr', msg)) return;
+  SIN.indicacoes.push(sinVal('sinIndTorre') + ' · ' + u);
+  showToast('Indicação enviada ao Admin'); sinCadastros();
+}
+function sinConfig(){
+  const tg = (k, t, d) => `<div class="space-item" onclick="SIN.deleg.${k}=!SIN.deleg.${k};sinConfigKeep()"><div class="info"><h3>${t}</h3><span>${d}</span></div><div class="check ${SIN.deleg[k] ? 'checked' : ''}"><i class="material-symbols-outlined">check</i></div></div>`;
+  sinDetail({title:'Configurações', sub:'Regras do condomínio', back:() => sinGo('mais'),
+    body:`<label class="field-label" for="sinCfgAlcada">Alçada do zelador (R$)</label>
+      <input class="field-input" id="sinCfgAlcada" type="number" inputmode="decimal" min="0" step="50" value="${SIN.alcada}">
+      <p class="sin-note">Orçamentos acima deste valor voltam para você aprovar.</p>
+      <label class="field-label" for="sinCfgPrazo">Prazo de defesa (dias)</label>
+      <input class="field-input" id="sinCfgPrazo" type="number" inputmode="numeric" min="5" max="30" value="${SIN.prazoDefesa}">
+      <label class="field-label" for="sinCfgAnt">Antecedência da convocação (dias)</label>
+      <input class="field-input" id="sinCfgAnt" type="number" inputmode="numeric" min="1" max="60" value="${SIN.antecedenciaAGE}">
+      <p class="sin-note">Padrões provisórios. Os números finais vêm da convenção do ${CONDO_NAME}, a validar com o jurídico.</p>
+      <div class="section-title"><h2>Delegações</h2></div>
+      ${tg('zeladorPublica','Zelador publica avisos','Manutenção e Urgente sem passar por você')}
+      ${tg('zeladorPrestador','Zelador aprova prestadores','Mesma tela de revisão de cadastro')}
+      ${tg('subComunicado','Subsíndico publica comunicados','Sem a sua aprovação')}
+      <p class="sin-err" id="sinCfgErr" role="alert"></p>`,
+    actions:`<button class="btn-primary" type="button" onclick="sinConfigSalvar()">Salvar</button>`});
+}
+function sinConfigKeep(){ const a = sinVal('sinCfgAlcada'), p = sinVal('sinCfgPrazo'), n = sinVal('sinCfgAnt'); sinConfig(); document.getElementById('sinCfgAlcada').value = a; document.getElementById('sinCfgPrazo').value = p; document.getElementById('sinCfgAnt').value = n; }
+function sinConfigSalvar(){
+  const a = parseFloat(sinVal('sinCfgAlcada')), p = parseInt(sinVal('sinCfgPrazo'), 10), n = parseInt(sinVal('sinCfgAnt'), 10);
+  const aBad = !(a >= 0), pBad = !(p >= 5 && p <= 30), nBad = !(n >= 1 && n <= 60);
+  sinMarkInvalid([['sinCfgAlcada', aBad], ['sinCfgPrazo', pBad], ['sinCfgAnt', nBad]]);
+  if(!sinErr('sinCfgErr', aBad ? 'Alçada precisa ser um valor igual ou maior que zero.' : pBad ? 'Prazo de defesa entre 5 e 30 dias.' : nBad ? 'Antecedência entre 1 e 60 dias.' : '')) return;
+  Object.assign(SIN, {alcada:a, prazoDefesa:p, antecedenciaAGE:n});
+  showToast('Configurações salvas'); sinGo('mais');
+}
+function sinPerfil(){
+  sinTab = 'mais';
+  const s = SIN.subsindico;
+  sinDetail({title:'Perfil e mandato', sub:'Síndico profissional', back:() => sinGo('mais'),
+    body:`<div class="summary-card"><div class="ic" style="background:var(--sage-deep)"><span style="color:#fff;font-family:'Quicksand',sans-serif;font-weight:700">${sinEsc(currentUser.inicial)}</span></div>
+      <div><h3>${sinEsc(currentUser.nomeCompleto || currentUser.nome)}</h3><span>${currentUser.atuacao === 'pj' ? sinEsc(currentUser.empresa || 'Empresa') : 'Pessoa física'}</span></div></div>
+      <div class="sin-row"><span>E-mail</span><span>${sinEsc(currentUser.email || '—')}</span></div>
+      <div class="sin-row"><span>Telefone</span><span>${sinEsc(currentUser.telefone || '—')}</span></div>
+      <div class="section-title" style="margin-top:18px"><h2>Mandato</h2></div>
+      <div class="sin-row"><span>Período</span><span>${formatBR(currentUser.mandatoInicio)} a ${formatBR(currentUser.mandatoFim)}</span></div>
+      <p class="sin-note" style="margin-top:10px">Alertas 30, 10 e 5 dias antes do fim. Vencido, o painel bloqueia até o Admin receber a nova ata.</p>
+      <button class="btn-outline" type="button" onclick="sinNovaAta(true)"><i class="material-symbols-outlined">upload_file</i> Enviar ata de nova eleição</button>
+      <div class="section-title"><h2>Subsíndico</h2></div>
+      ${s ? `<div class="sin-row"><span>${sinEsc(s.nome)}</span><span><span class="sin-pill ${s.status === 'Ativo' ? 'ok' : 'warn'}">${sinEsc(s.status)}</span></span></div><div class="sin-row"><span>Unidade</span><span>${sinEsc(s.unidade)}</span></div>
+        <p class="sin-note" style="margin-top:10px">Ele prepara; você aprova. Notificação formal e multa ficam só com você.</p>
+        <button class="btn-outline" type="button" onclick="sinIndicarSub()">Trocar subsíndico</button>`
+        : `<button class="btn-outline" type="button" onclick="sinIndicarSub()"><i class="material-symbols-outlined">person_add</i> Indicar subsíndico</button>`}`,
+    actions:`<button class="btn-danger" type="button" style="margin:0" onclick="logout()">Sair</button>`});
+}
+function sinIndicarSub(){
+  sinDetail({title:'Indicar subsíndico', sub:'Morador eleito em assembleia', form:true, back:sinPerfil,
+    body:`<label class="field-label" for="sinSubNome">Nome completo</label><input class="field-input" id="sinSubNome" maxlength="80" oninput="maskLettersOnly(this)">
+      <label class="field-label" for="sinSubTorre">Torre</label><select class="field-input" id="sinSubTorre">${TORRES.map(t => `<option>${t}</option>`).join('')}</select>
+      <label class="field-label" for="sinSubUni">Unidade</label><input class="field-input" id="sinSubUni" maxlength="5" placeholder="Ex.: 54B">
+      <label class="field-label" for="sinSubAta">Ata da assembleia</label><input class="field-input" id="sinSubAta" type="file" accept=".pdf,image/*">
+      <p class="sin-err" id="sinSubErr" role="alert"></p>`,
+    actions:`<button class="btn-primary" type="button" onclick="sinIndicarSubOk()">Enviar ao Admin</button>`});
+}
+function sinIndicarSubOk(){
+  const n = sinVal('sinSubNome'), u = sinVal('sinSubUni').toUpperCase(), ata = document.getElementById('sinSubAta').files.length;
+  const uOk = /^\d{1,3}[AB]$/.test(u);
+  const msg = !n ? 'Informe o nome.' : !uOk ? 'Unidade no formato número + lado, ex.: 54B.' : !ata ? 'Anexe a ata da assembleia.' : '';
+  sinMarkInvalid([['sinSubNome', !n], ['sinSubUni', !uOk], ['sinSubAta', !ata]]);
+  if(!sinErr('sinSubErr', msg)) return;
+  SIN.subsindico = {nome:n, unidade:sinVal('sinSubTorre') + ' · ' + u, status:'Aguardando Admin'};
+  showToast('Indicação enviada ao Admin'); sinPerfil();
+}
+
+/* conta de teste: ?perfil=sindico&demo=1 (mandato perto do fim) ou &demo=vencido */
+function sinDemoLogin(kind){
+  currentProfile = 'sindico';
+  SIN = sinSeed();
+  currentUser = {perfil:'sindico', nome:'Marcos', nomeCompleto:'Marcos (conta de teste)', inicial:'M', atuacao:'pf', email:'sindico@teste', telefone:'(11) 90000-0000',
+    mandatoInicio: kind === 'vencido' ? sinAddDays(-730) : sinAddDays(-700), mandatoFim: kind === 'vencido' ? sinAddDays(-2) : sinAddDays(25)};
+  goToSindicoHome();
+}
+
 /* ---------- PERFIL (morador) ---------- */
 function goToProfile(){
   document.getElementById('profileAvatarLetter').textContent = currentUser.inicial || currentUser.nome.charAt(0).toUpperCase();
@@ -2460,9 +3213,13 @@ function goToProfile(){
 
 function logout(){
   document.getElementById('globalNav').style.display = 'none';
+  document.getElementById('sindicoNav').style.display = 'none';
   currentUser = {nome:'Morador', unidade:'TORRE PRAÇA · 101A', unidadeAmigavel:'Torre Praça, Unidade 101A', inicial:'M'};
   loginData = {};
   loginStep = 1;
+  // sair da conta de teste não pode logar de novo sozinho
+  const q = new URLSearchParams(location.search);
+  if(q.has('demo')){ q.delete('demo'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); }
   startProfileFlow();
 }
 
