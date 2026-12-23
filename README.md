@@ -1,4 +1,4 @@
-# Nattur — Case de UX: App de Gestão Condominial
+# Tiê Gestão para condomínio — Case de UX: App de Gestão Condominial
 ### Perfil Morador · Design Thinking aplicado com Duplo Diamante
 
 **[Protótipo navegável](https://nattur.netlify.app)** · **[Case completo no portfólio](https://rafajuri.notion.site/Nattur-Produto-para-condom-nio-3bee907dac61801ea04ed3f24a6aed1d)**
@@ -14,7 +14,7 @@
 
 ## Intro
 
-Nattur é um app de gestão condominial pensado para condomínios pequenos e médios — o segmento mais carente de solução no Brasil. Este case documenta o processo de design do perfil Morador, do zero até um protótipo funcional e navegável, conduzido de forma solo, com IA (Claude) como parceira de processo em todas as etapas — da pesquisa de mercado ao código do protótipo — e o condomínio real do autor como estudo de caso vivo.
+Tiê Gestão é um app de gestão condominial pensado para condomínios pequenos e médios — o segmento mais carente de solução no Brasil. Este case documenta o processo de design do perfil Morador, do zero até um protótipo funcional e navegável, conduzido de forma solo, com IA (Claude) como parceira de processo em todas as etapas — da pesquisa de mercado ao código do protótipo — e o condomínio real do autor como estudo de caso vivo.
 
 ---
 
@@ -81,7 +81,7 @@ O processo seguiu o Duplo Diamante do início ao fim, mas a parte mais revelador
 - O card de "Minhas Encomendas" no Figma real reaproveitava por engano o conteúdo do card de Reservas.
 - A regra de mês de referência da fatura só foi aplicada corretamente à reserva de espaço depois de uma segunda rodada de revisão.
 
-**Entregar.** O sistema visual partiu do logo real do condomínio de referência: verde sálvia como cor de marca, tipografia geométrica nos títulos e monoespaçada nos dados técnicos. A primeira versão explorou uma assinatura própria de cantos chanfrados. Depois de testá-la nas telas, a decisão foi migrar para a estrutura do Google Material (componentes, cantos de 8 a 16 px, barra de navegação com indicador em pílula e ícones Material Symbols), mantendo a paleta e a tipografia da marca. Como cor, raio e sombra viviam em tokens centralizados, a troca foi aplicada de forma global, sem refazer tela a tela. O protótipo final é HTML/CSS/JS funcional, com navegação real e estado dinâmico, não apenas telas estáticas.
+**Entregar.** O sistema visual partiu do logo real do condomínio de referência: verde sálvia como cor de marca, tipografia geométrica nos títulos e monoespaçada nos dados técnicos. A primeira versão explorou uma assinatura própria de cantos chanfrados. Depois de testá-la nas telas, a decisão foi migrar para a estrutura do Google Material (componentes, cantos de 8 a 16 px, barra de navegação com indicador em pílula e ícones Material Symbols), mantendo a paleta e a tipografia da marca. Como cor, raio e sombra viviam em tokens centralizados, a troca foi aplicada de forma global, sem refazer tela a tela. O protótipo final é HTML/CSS/JS funcional, com navegação real e estado dinâmico, não apenas telas estáticas. Depois, o app ganhou marca própria, Tiê Gestão para condomínio: amarelo #DEB510 como cor principal, e destaque, claro e escuro derivados dela por regras de matiz, saturação e brilho.
 
 ---
 
@@ -140,7 +140,7 @@ Quatro momentos concretos em que o processo só ficou certo porque houve revisã
 ## 📈 Resultados e Impacto
 
 - **Protótipo funcional e navegável**, cobrindo Home, Reservas (dois modos de reserva — por espaço e por data —, incluindo agregação de múltiplas reservas no mesmo dia), Pagamentos (fatura dinâmica com composição detalhada e gráfico de evolução), Encomendas (fluxo de registro e retirada, com reporte auditável) e Cadastros (hub de 5 categorias, incluindo um wizard de 4 passos para Prestador com fluxo próprio de convite em lista e aprovação).
-- **Sistema visual consistente e flexível**: paleta e tipografia herdadas da marca de referência, componentes na estrutura do Google Material e tokens centralizados de cor, raio e sombra. A flexibilidade foi posta à prova: a migração da assinatura chanfrada para o padrão Material foi feita de forma global a partir desses tokens.
+- **Sistema visual consistente e flexível**: paleta derivada de uma única cor de marca, componentes na estrutura do Google Material e tokens centralizados de cor, raio e sombra. A flexibilidade foi posta à prova: a migração da assinatura chanfrada para o padrão Material foi feita de forma global a partir desses tokens.
 - **Acesso e onboarding por perfil**: splash, seleção de perfil em modo demonstração e wizards de cadastro para o Morador (7 passos, com máscaras de nome, telefone e CPF) e para o Síndico (convite, tipo de síndico, torre e unidade, mandato). A validação do mandato aplica o limite de 2 anos do Código Civil, art. 1.347⁵.
 - **Regras de negócio validadas, não presumidas**: cada decisão sensível (governança do Conselho, mês de referência da fatura, regra de reserva única por espaço, aprovação obrigatória de prestadores) foi documentada com o raciocínio por trás, pronta para defesa em entrevista técnica.
 - **Prova de um novo fluxo de trabalho**: o case demonstra na prática como um designer solo pode conduzir um processo de Design Thinking completo — da pesquisa de mercado ao protótipo funcional — em parceria com IA, mantendo rigor metodológico e senso crítico em cada etapa.
@@ -160,7 +160,7 @@ Quatro momentos concretos em que o processo só ficou certo porque houve revisã
 
 ## Nota sobre marca
 
-O nome e o logo "Nattur · Nova Klabin" que aparecem na tela de abertura do protótipo são de um condomínio de referência. Foram usados apenas como referência visual neste estudo de caso, para ancorar a identidade em um caso real. Não representam uma marca comercial deste projeto.
+O app se chama Tiê Gestão para condomínio (antes, Nattur). "Nattur Nova Klabin", que aparece nos dados do protótipo, é o nome do condomínio de referência deste estudo de caso, usado para ancorar o app em um caso real. O endereço do protótipo e o deste repositório ainda usam o nome antigo.
 
 ## Direitos
 
